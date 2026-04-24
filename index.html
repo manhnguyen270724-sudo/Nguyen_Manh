@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Fullstack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<link rel="icon" href="image/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress"></div>
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">// Nguyễn Mạnh.portfolio</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav_about">Về tôi</a></li>
+      <li><a href="#skills" data-i18n="nav_skills">Kỹ năng</a></li>
+      <li><a href="#projects" data-i18n="nav_projects">Dự án</a></li>
+      <li><a href="#group-projects" data-i18n="nav_group">Nhóm</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Liên hệ</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="ctrl-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
+      <button class="ctrl-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="ctrl-btn" id="btn-theme" onclick="toggleTheme()">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag reveal"><span data-i18n="hero_tag">Fullstack Developer Intern | PNV </span></div>
+    <h1 class="hero-name reveal">Nguyễn<br><span>Mạnh.</span></h1>
+    <p class="hero-title reveal" id="typed"></p>
+    <p class="hero-desc reveal" data-i18n="hero_desc">
+      Đam mê xây dựng những sản phẩm web từ frontend đẹp mắt đến backend vững chắc.
+      Luôn học hỏi công nghệ mới và tạo ra giá trị thực sự.
+    </p>
+    <div class="hero-btns reveal">
+      <a href="#projects" class="btn-p" data-i18n="btn_projects">Xem dự án</a>
+      <a href="Nguyễn Mạnh_CV .pdf" download class="btn-s" data-i18n="btn_cv">Tải CV</a>
+      <a href="#contact" class="btn-s" data-i18n="btn_contact">Liên hệ</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat"><div class="num">10<span>+</span></div><div class="lbl" data-i18n="stat1">Dự án</div></div>
+      <!-- <div class="stat"><div class="num">2<span>yr</span></div><div class="lbl" data-i18n="stat2">Code kinh nghiệm</div></div> -->
+      <div class="stat"><div class="num">8<span>+</span></div><div class="lbl" data-i18n="stat3">Công nghệ</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right reveal right">
+    <div class="avatar-wrap">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <div class="avatar-img">
+            <img src="image/Profile.png" alt="Nguyễn Mạnh">
+          </div>
+          <div class="avatar-sub" data-i18n="avatar_sub">Fullstack Dev</div>
+        </div>
+      </div>
+      <div class="badge b1">⚡ React.js</div>
+      <div class="badge b2">🔧 Node.js</div>
+      <div class="badge b3">🗄️ MongoDB</div>
+      <div class="badge b4">🎨 UI/UX</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="s-tag reveal" data-i18n="about_tag">01 — About</div>
+  <h2 class="s-title reveal" data-i18n="about_title">Về tôi</h2>
+  <div class="about-grid">
+    <div class="about-text reveal left">
+      <p data-i18n="about_p1">Xin chào! Mình là <strong>Nguyễn Mạnh</strong>, sinh viên tại <strong>Passerelles Numériques Vietnam</strong> (Đà Nẵng), đang theo đuổi vị trí <strong>Fullstack Developer Intern</strong>.</p>
+      <p data-i18n="about_p2">Hiện tại mình đang tập trung học <strong>React</strong> ở phía frontend và <strong>Node.js / Express</strong> ở phía backend, kết hợp với <strong>MySQL & MongoDB</strong> để xây dựng các dự án thực tế.</p>
+      <p data-i18n="about_p3">Ngoài việc học, mình thích tham gia các hackathon, đóng góp vào open source và liên tục cải thiện kỹ năng qua các side project.</p>
+    </div>
+    <div class="info-card reveal right">
+      <h4>// info</h4>
+      <div class="info-row"><span class="lbl" data-i18n="info_school">Trường</span><span class="val">Passerelles Numériques Việt Nam - Cao đẳng Đà Nẵng</span></div>
+      <div class="info-row"><span class="lbl" data-i18n="info_major">Chuyên ngành</span><span class="val">CNTT</span></div>
+      <div class="info-row"><span class="lbl" data-i18n="info_year">Năm học</span><span class="val">09/2023 – 10/2027</span></div>
+      <div class="info-row"><span class="lbl" data-i18n="info_loc">Vị trí</span><span class="val">Sơn Trà, Đà Nẵng</span></div>
+      <div class="info-row"><span class="lbl" data-i18n="info_status">Trạng thái</span><span class="val"><span class="pulse"></span><span data-i18n="status_val">Sinh viên</span></span></div>
+      <div class="info-row"><span class="lbl" data-i18n="info_lang">Ngôn ngữ</span><span class="val">Tiếng Việt, English</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH SKILLS -->
+<section id="skills">
+  <div class="s-tag reveal" data-i18n="skills_tag">02 — Tech Skills</div>
+  <h2 class="s-title reveal" data-i18n="skills_title">Kỹ năng kỹ thuật</h2>
+  <div class="skill-cats">
+
+    <div class="skill-cat reveal">
+      <h3>🖥️ <span data-i18n="fe">Frontend</span></h3>
+      <div class="tech-grid">
+        <div class="tech-item"><i class="devicon-html5-original colored"></i><span>HTML5</span></div>
+        <div class="tech-item"><i class="devicon-css3-original colored"></i><span>CSS3</span></div>
+        <div class="tech-item"><i class="devicon-javascript-original colored"></i><span>JavaScript</span></div>
+        <div class="tech-item"><i class="devicon-typescript-original colored"></i><span>TypeScript</span></div>
+        <div class="tech-item"><i class="devicon-react-original colored"></i><span>React.js</span></div>
+        <div class="tech-item"><i class="devicon-tailwindcss-plain colored"></i><span>Tailwind</span></div>
+      </div>
+    </div>
+
+    <div class="skill-cat reveal">
+      <h3>⚙️ <span data-i18n="be">Backend</span></h3>
+      <div class="tech-grid">
+        <div class="tech-item"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></div>
+        <div class="tech-item"><i class="devicon-php-original colored"></i><span>PHP</span></div>
+        <div class="tech-item"><i class="devicon-python-original colored"></i><span>Python</span></div>
+        <div class="tech-item"><i class="devicon-java-original colored"></i><span>Java</span></div>
+      </div>
+    </div>
+
+    <div class="skill-cat reveal">
+      <h3>🗄️ Database </h3>
+      <div class="tech-grid">
+        <div class="tech-item"><i class="devicon-mysql-original colored"></i><span>MySQL</span></div>
+        <div class="tech-item"><i class="devicon-mongodb-original colored"></i><span>MongoDB</span></div>
+        <div class="tech-item"><i class="devicon-git-original colored"></i><span>Git</span></div>
+      </div>
+    </div>
+
+    <div class="skill-cat reveal">
+      <h3>🛠️ Tools & Others</h3>
+      <div class="tech-grid">
+        <div class="tech-item"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
+        <div class="tech-item"><i class="devicon-github-original icon-dark"></i><span>GitHub</span></div>
+        <div class="tech-item"><i class="devicon-figma-plain colored"></i><span>Figma</span></div>
+        <div class="tech-item"><i class="devicon-firebase-plain colored"></i><span>Firebase</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOFT SKILLS -->
+<section id="soft-skills">
+  <div class="s-tag reveal" data-i18n="soft_tag">03 — Soft Skills</div>
+  <h2 class="s-title reveal" data-i18n="soft_title">Kỹ năng mềm</h2>
+  <div class="soft-grid">
+
+    <div class="soft-card reveal">
+      <span class="soft-icon">💬</span>
+      <h4 data-i18n="sk1_t">Giao tiếp hiệu quả</h4>
+      <p data-i18n="sk1_d">Truyền đạt ý tưởng rõ ràng, lắng nghe tích cực và phản hồi mang tính xây dựng trong mọi tình huống.</p>
+  
+    </div>
+
+    <div class="soft-card reveal">
+      <span class="soft-icon">👥</span>
+      <h4 data-i18n="sk2_t">Làm việc nhóm</h4>
+      <p data-i18n="sk2_d">Kinh nghiệm làm việc nhóm 4–6 người qua các đồ án môn học và dự án thực tế tại trường.</p>
+      
+    </div>
+
+    <div class="soft-card reveal">
+      <span class="soft-icon">🧩</span>
+      <h4 data-i18n="sk3_t">Giải quyết vấn đề</h4>
+      <p data-i18n="sk3_d">Phân tích vấn đề theo hướng có hệ thống, tìm giải pháp sáng tạo và debug hiệu quả.</p>
+   
+    </div>
+
+    <div class="soft-card reveal">
+      <span class="soft-icon">⏰</span>
+      <h4 data-i18n="sk4_t">Quản lý thời gian</h4>
+      <p data-i18n="sk4_d">Sắp xếp công việc theo độ ưu tiên, cân bằng giữa học tập và các dự án cá nhân.</p>
+    </div>
+
+    <div class="soft-card reveal">
+      <span class="soft-icon">🎯</span>
+      <h4 data-i18n="sk5_t">Tư duy phản biện</h4>
+      <p data-i18n="sk5_d">Đánh giá thông tin một cách khách quan, đặt câu hỏi đúng chỗ và đưa ra quyết định có cơ sở.</p>
+    </div>
+
+    <div class="soft-card reveal">
+      <span class="soft-icon">📚</span>
+      <h4 data-i18n="sk6_t">Học hỏi liên tục</h4>
+      <p data-i18n="sk6_d">Luôn cập nhật công nghệ mới qua các khóa học online, đọc tài liệu và thực hành mỗi ngày.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="s-tag reveal" data-i18n="proj_tag">04 — Projects</div>
+  <h2 class="s-title reveal" data-i18n="proj_title">Dự án</h2>
+  <div class="proj-grid">
+
+    <!-- Project 1: KTX Management -->
+    <div class="proj-card reveal">
+      <div class="mockup">
+        <div class="browser-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <div class="url-bar">github.com/manhnguyen270724-sudo/ktx-management</div>
+        </div>
+        <div class="browser-content mock-1">
+          <div class="m1-header">
+            <div class="m1-title" style="color:var(--text)"> <span data-i18n="p1_m">KTX System</span></div>
+            <div class="m1-btn">+ Thêm</div>
+          </div>
+          <div class="m1-task"><div class="m1-check done"></div><div class="m1-text done">Quản lý phòng & sinh viên</div></div>
+          <div class="m1-task"><div class="m1-check done"></div><div class="m1-text done">Đăng ký / trả phòng online</div></div>
+          <div class="m1-task"><div class="m1-check"></div><div class="m1-text">Thống kê doanh thu</div></div>
+          <div class="m1-task"><div class="m1-check"></div><div class="m1-text">Báo cáo vi phạm nội quy</div></div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-num">01 / PROJECT</div>
+        <h3 data-i18n="p1_t">Quản lý Ký túc xá</h3>
+        <p data-i18n="p1_d">Hệ thống quản lý KTX toàn diện: đăng ký phòng, quản lý sinh viên, theo dõi vi phạm và thống kê doanh thu theo tháng.</p>
+        <div class="stack-tags">
+          <span class="stag">JavaScript</span><span class="stag">HTML/CSS</span>
+          <span class="stag">MySQL</span><span class="stag">PHP</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/manhnguyen270724-sudo/ktx-management" target="_blank" class="plink">→ GitHub</a>
+          <a href="https://github.com/manhnguyen270724-sudo/webktx" target="_blank" class="plink">→ Web KTX</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: Room Hotel Laravel -->
+    <div class="proj-card reveal">
+      <div class="mockup">
+        <div class="browser-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <div class="url-bar">github.com/manhnguyen270724-sudo/Room-hotel_-laravel</div>
+        </div>
+        <div class="browser-content mock-2">
+          <div class="m2-nav"><div class="m2-logo"></div><div class="m2-search"></div><div class="m2-cart">🏨</div></div>
+          <div class="m2-grid">
+            <div class="m2-item"><div class="m2-img" style="background:#7c3aed33">🛏️</div><div class="m2-info"><div class="m2-name">Phòng Deluxe</div><div class="m2-price">800k/đêm</div></div></div>
+            <div class="m2-item"><div class="m2-img" style="background:#0d948855">🌊</div><div class="m2-info"><div class="m2-name">Phòng View Biển</div><div class="m2-price">1.2M/đêm</div></div></div>
+            <div class="m2-item"><div class="m2-img" style="background:#f59e0b33">👑</div><div class="m2-info"><div class="m2-name">Suite VIP</div><div class="m2-price">2.5M/đêm</div></div></div>
+            <div class="m2-item"><div class="m2-img" style="background:#ef444433">🏡</div><div class="m2-info"><div class="m2-name">Phòng Standard</div><div class="m2-price">500k/đêm</div></div></div>
+            <div class="m2-item"><div class="m2-img" style="background:#06b6d433">✨</div><div class="m2-info"><div class="m2-name">Phòng Superior</div><div class="m2-price">950k/đêm</div></div></div>
+            <div class="m2-item"><div class="m2-img" style="background:#84cc1633">🌿</div><div class="m2-info"><div class="m2-name">Phòng Garden</div><div class="m2-price">750k/đêm</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-num">02 / PROJECT</div>
+        <h3 data-i18n="p2_t">Quản lý Khách sạn</h3>
+        <p data-i18n="p2_d">Ứng dụng Laravel quản lý phòng khách sạn: đặt phòng online, quản lý check-in/out, phân loại phòng và báo cáo doanh thu.</p>
+        <div class="stack-tags">
+          <span class="stag">Laravel</span><span class="stag">PHP</span>
+          <span class="stag">MySQL</span><span class="stag">Blade</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/manhnguyen270724-sudo/Room-hotel_-laravel" target="_blank" class="plink">→ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3: Library MVC -->
+    <div class="proj-card reveal">
+      <div class="mockup">
+        <div class="browser-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <div class="url-bar">github.com/manhnguyen270724-sudo/library_mvc_project</div>
+        </div>
+        <div class="browser-content mock-3">
+          <div class="api-line"><span class="api-status">📚</span> <span class="api-method">GET</span> <span class="api-path">/books</span> <span class="api-desc">// Danh sách sách</span></div>
+          <div class="api-line"><span class="api-status">✅</span> <span class="api-method" style="color:#10b981">POST</span> <span class="api-path">/borrow</span> <span class="api-desc">// Mượn sách</span></div>
+          <div class="api-line"><span class="api-status">🔄</span> <span class="api-method" style="color:#f59e0b">PUT</span> <span class="api-path">/return/:id</span> <span class="api-desc">// Trả sách</span></div>
+          <div class="api-line"><span class="api-status">👤</span> <span class="api-method">GET</span> <span class="api-path">/members</span> <span class="api-desc">// Thành viên</span></div>
+          <div class="api-line"><span class="api-status">📊</span> <span class="api-method">GET</span> <span class="api-path">/reports</span> <span class="api-desc">// Báo cáo</span></div>
+          <div class="api-line"><span class="api-status">🔐</span> <span class="api-method" style="color:#10b981">POST</span> <span class="api-path">/auth/login</span> <span class="api-desc">// Đăng nhập</span></div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-num">03 / PROJECT</div>
+        <h3 data-i18n="p3_t">Quản lý Thư viện MVC</h3>
+        <p data-i18n="p3_d">Hệ thống quản lý thư viện theo mô hình MVC: mượn/trả sách, quản lý thành viên, tìm kiếm nâng cao và báo cáo thống kê.</p>
+        <div class="stack-tags">
+          <span class="stag">PHP</span><span class="stag">MVC</span>
+          <span class="stag">MySQL</span><span class="stag">Bootstrap</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/manhnguyen270724-sudo/library_mvc_project" target="_blank" class="plink">→ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4: Office PHP -->
+    <div class="proj-card reveal">
+      <div class="mockup">
+        <div class="browser-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <div class="url-bar">github.com/manhnguyen270724-sudo/office_PHP</div>
+        </div>
+        <div class="browser-content mock-4">
+          <div class="chat-header">
+            <div class="chat-av">🏢</div>
+            <div><div class="chat-name">Office Manager</div><div class="chat-status">● Hệ thống đang chạy</div></div>
+          </div>
+          <div class="msg"><div class="msg-av">👥</div><div class="msg-bubble">Quản lý nhân viên & phòng ban</div></div>
+          <div class="msg me"><div class="msg-av" style="background:var(--accent)">📋</div><div class="msg-bubble">Chấm công & lương tự động</div></div>
+          <div class="msg"><div class="msg-av">📊</div><div class="msg-bubble">Báo cáo tổng hợp theo tháng</div></div>
+          <div class="msg me"><div class="msg-av" style="background:var(--accent)">🔐</div><div class="msg-bubble">Phân quyền admin / nhân viên</div></div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-num">04 / PROJECT</div>
+        <h3 data-i18n="p4_t">Quản lý Văn phòng</h3>
+        <p data-i18n="p4_d">Phần mềm quản lý văn phòng PHP: quản lý nhân viên, phòng ban, chấm công, tính lương và phân quyền theo vai trò.</p>
+        <div class="stack-tags">
+          <span class="stag">PHP</span><span class="stag">MySQL</span>
+          <span class="stag">HTML/CSS</span><span class="stag">JavaScript</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/manhnguyen270724-sudo/office_PHP" target="_blank" class="plink">→ GitHub</a>
+          <a href="https://github.com/manhnguyen270724-sudo/PHP_PROJECT" target="_blank" class="plink">→ PHP Project</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GROUP PROJECTS -->
+<section id="group-projects">
+  <div class="s-tag reveal" data-i18n="gproj_tag">05 — Team Projects</div>
+  <h2 class="s-title reveal" data-i18n="gproj_title">Dự án nhóm</h2>
+  <div class="gproj-grid">
+
+    <!-- Group Project 1: FoodHUB -->
+    <div class="gproj-card reveal">
+      <div class="gproj-img">
+        <img src="image/foodhub_preview.png" alt="FoodHUB Preview">
+        <div class="gproj-img-overlay"></div>
+      </div>
+      <div class="gproj-header">
+        <div class="gproj-icon">🍲</div>
+        <div class="team-badge">👥 Team Project</div>
+      </div>
+      <div class="gproj-body">
+        <div class="gproj-num">01 / TEAM PROJECT</div>
+        <h3 data-i18n="g1_t">FoodHUB</h3>
+        <p data-i18n="g1_d">Nền tảng đặt đồ ăn trực tuyến: quản lý cửa hàng, thực đơn, đặt món, theo dõi đơn hàng và hệ thống voucher giảm giá.</p>
+        <div class="gproj-features">
+          <span class="gfeat" data-i18n="g1_f1">Xác thực đa vai trò</span>
+          <span class="gfeat" data-i18n="g1_f2">Quản lý cửa hàng</span>
+          <span class="gfeat" data-i18n="g1_f3">Hệ thống voucher</span>
+          <span class="gfeat" data-i18n="g1_f4">Dashboard admin</span>
+        </div>
+        <div class="stack-tags">
+          <span class="stag">Laravel</span><span class="stag">PHP</span>
+          <span class="stag">MySQL</span><span class="stag">Blade</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/nhatle26/FoodHUB" target="_blank" class="plink">→ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group Project 2: MVC Library -->
+    <div class="gproj-card reveal">
+      <div class="gproj-img">
+        <img src="image/library_mvc_preview.png" alt="Library MVC Preview">
+        <div class="gproj-img-overlay"></div>
+      </div>
+      <div class="gproj-header">
+        <div class="gproj-icon">📚</div>
+        <div class="team-badge">👥 Team Project</div>
+      </div>
+      <div class="gproj-body">
+        <div class="gproj-num">02 / TEAM PROJECT</div>
+        <h3 data-i18n="g2_t">Hệ thống Thư viện MVC</h3>
+        <p data-i18n="g2_d">Hệ thống quản lý thư viện toàn diện theo mô hình MVC thuần PHP: mượn/trả sách, quản lý người dùng, phân quyền admin và thông báo.</p>
+        <div class="gproj-features">
+          <span class="gfeat" data-i18n="g2_f1">Mượn / trả sách</span>
+          <span class="gfeat" data-i18n="g2_f2">Quản lý CRUD sách</span>
+          <span class="gfeat" data-i18n="g2_f3">Phân quyền user / admin</span>
+          <span class="gfeat" data-i18n="g2_f4">Hệ thống thông báo</span>
+        </div>
+        <div class="stack-tags">
+          <span class="stag">PHP</span><span class="stag">MVC</span>
+          <span class="stag">MySQL</span><span class="stag">JavaScript</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/Hothivai/MVC_G1-LIBRARY-MANAGE-SYSTEM" target="_blank" class="plink">→ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group Project 3: Casio Shop -->
+    <div class="gproj-card reveal">
+      <div class="gproj-img">
+        <img src="image/casio_shop_preview.png" alt="Casio Shop Preview">
+        <div class="gproj-img-overlay"></div>
+      </div>
+      <div class="gproj-header">
+        <div class="gproj-icon">⌚</div>
+        <div class="team-badge">👥 Team Project</div>
+      </div>
+      <div class="gproj-body">
+        <div class="gproj-num">03 / TEAM PROJECT</div>
+        <h3 data-i18n="g3_t">Casio Shop</h3>
+        <p data-i18n="g3_d">Website bán đồng hồ Casio cơ bản: hiển thị sản phẩm, giỏ hàng JavaScript, tìm kiếm và lọc sản phẩm theo loại.</p>
+        <div class="gproj-features">
+          <span class="gfeat" data-i18n="g3_f1">Giỏ hàng JS</span>
+          <span class="gfeat" data-i18n="g3_f2">Tìm kiếm sản phẩm</span>
+          <span class="gfeat" data-i18n="g3_f3">Lọc theo danh mục</span>
+          <span class="gfeat" data-i18n="g3_f4">JSON Server API</span>
+        </div>
+        <div class="stack-tags">
+          <span class="stag">HTML</span><span class="stag">CSS</span>
+          <span class="stag">JavaScript</span><span class="stag">JSON</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/VIP-lacland/Casio-Shop" target="_blank" class="plink">→ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="s-tag reveal" style="justify-content:center;display:flex;" data-i18n="contact_tag">06 — Contact</div>
+    <h2 class="s-title reveal" data-i18n="contact_title">Liên hệ với mình</h2>
+    <p class="reveal" style="color:var(--muted);margin-bottom:2rem;font-size:.95rem;line-height:1.9;max-width:520px;margin-inline:auto;" data-i18n="contact_desc">
+      Mình đang tìm kiếm cơ hội thực tập hoặc làm part-time. Nếu bạn có dự án thú vị, đừng ngần ngại liên hệ!
+    </p>
+    <a href="mailto:manh.nguyen27@student.passerellesnumeriques.org" class="contact-email reveal">manh.nguyen27@student.passerellesnumeriques.org</a>
+    <div class="socials reveal">
+      <a href="https://github.com/manhnguyen270724-sudo" target="_blank" class="slink">GitHub</a>
+      <a href="https://www.linkedin.com/in/m%E1%BA%A1nh-nguy%E1%BB%85n-1571883b9/" target="_blank" class="slink">LinkedIn</a>
+      <a href="mailto:manh.nguyen27@student.passerellesnumeriques.org" class="slink">Email</a>
+    </div>
+
+    <!-- Contact Form -->
+    <form action="https://formsubmit.co/manh.nguyen27@student.passerellesnumeriques.org" method="POST" class="contact-form reveal">
+      <input type="hidden" name="_subject" value="New message from your Portfolio!">
+      <input type="text" name="name" placeholder="Tên của bạn" data-i18n-placeholder="form_name" required>
+      <input type="email" name="email" placeholder="Email của bạn" data-i18n-placeholder="form_email" required>
+      <textarea name="message" placeholder="Tin nhắn..." data-i18n-placeholder="form_msg" required></textarea>
+      <button type="submit" class="btn-p" data-i18n="form_submit">Gửi tin nhắn</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Nguyễn Mạnh — <span data-i18n="footer_made">Được xây dựng với ♥ và cà phê</span></p>
+  <p>// Fullstack Developer</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
