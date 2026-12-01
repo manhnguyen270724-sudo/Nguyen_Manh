@@ -1,466 +1,957 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark" data-lang="vi">
+<html lang="vi" data-scroll-behavior="smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio | Fullstack Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-<link rel="icon" href="image/favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title data-i18n="page_title">Nguyễn Mạnh — Full-Stack / AI Developer</title>
+  <meta name="description" content="Portfolio của Nguyễn Mạnh - Sinh viên IT tại Passerelles Numériques Vietnam (PNV), Full-stack & AI Developer Intern."/>
+    <!-- Favicon & Touch Icons (Crimson Scrapbook NM Logo) -->
+  <link rel="icon" type="image/svg+xml" href="image/favicon.svg?v=20261123v2"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="image/favicon.png?v=20261123v2"/>
+  <link rel="icon" href="image/favicon.ico?v=20261123v2" sizes="any"/>
+  <link rel="shortcut icon" href="favicon.ico?v=20261123v2"/>
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=20261123v2"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261123v2"/>
 
-<div id="progress"></div>
-<canvas id="particles"></canvas>
+  <!-- SEO / OpenGraph / Twitter Cards -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Nguyễn Mạnh — Full-Stack &amp; AI Developer"/>
+  <meta property="og:description" content="Portfolio của Nguyễn Mạnh - Sinh viên IT tại PNV Đà Nẵng, AI R&amp;D Intern tại Hodfords Viet Nam."/>
+  <meta property="og:image" content="image/favicon.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Nguyễn Mạnh — Full-Stack &amp; AI Developer"/>
+  <meta name="twitter:description" content="Portfolio của Nguyễn Mạnh - Sinh viên IT tại PNV Đà Nẵng, AI R&amp;D Intern tại Hodfords Viet Nam."/>
+  <meta name="twitter:image" content="image/favicon.png"/>
 
-<!-- NAV -->
-<nav>
-  <a href="#hero" class="nav-logo">// Nguyễn Mạnh.portfolio</a>
-  <div class="nav-right">
-    <ul class="nav-links">
-      <li><a href="#about" data-i18n="nav_about">Về tôi</a></li>
-      <li><a href="#skills" data-i18n="nav_skills">Kỹ năng</a></li>
-      <li><a href="#projects" data-i18n="nav_projects">Dự án</a></li>
-      <li><a href="#group-projects" data-i18n="nav_group">Nhóm</a></li>
-      <li><a href="#contact" data-i18n="nav_contact">Liên hệ</a></li>
-    </ul>
-    <div class="nav-controls">
-      <button class="ctrl-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
-      <button class="ctrl-btn" id="btn-en" onclick="setLang('en')">EN</button>
-      <button class="ctrl-btn" id="btn-theme" onclick="toggleTheme()">☀️</button>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-left">
-    <div class="hero-tag reveal"><span data-i18n="hero_tag">Fullstack Developer Intern | PNV </span></div>
-    <h1 class="hero-name reveal">Nguyễn<br><span>Mạnh.</span></h1>
-    <p class="hero-title reveal" id="typed"></p>
-    <p class="hero-desc reveal" data-i18n="hero_desc">
-      Đam mê xây dựng những sản phẩm web từ frontend đẹp mắt đến backend vững chắc.
-      Luôn học hỏi công nghệ mới và tạo ra giá trị thực sự.
-    </p>
-    <div class="hero-btns reveal">
-      <a href="#projects" class="btn-p" data-i18n="btn_projects">Xem dự án</a>
-      <a href="Nguyễn Mạnh_CV .pdf" download class="btn-s" data-i18n="btn_cv">Tải CV</a>
-      <a href="#contact" class="btn-s" data-i18n="btn_contact">Liên hệ</a>
-    </div>
-    <div class="hero-stats reveal">
-      <div class="stat"><div class="num">10<span>+</span></div><div class="lbl" data-i18n="stat1">Dự án</div></div>
-      <!-- <div class="stat"><div class="num">2<span>yr</span></div><div class="lbl" data-i18n="stat2">Code kinh nghiệm</div></div> -->
-      <div class="stat"><div class="num">8<span>+</span></div><div class="lbl" data-i18n="stat3">Công nghệ</div></div>
-    </div>
-  </div>
-
-  <div class="hero-right reveal right">
-    <div class="avatar-wrap">
-      <div class="avatar-ring">
-        <div class="avatar-inner">
-          <div class="avatar-img">
-            <img src="image/Profile.png" alt="Nguyễn Mạnh">
-          </div>
-          <div class="avatar-sub" data-i18n="avatar_sub">Fullstack Dev</div>
-        </div>
-      </div>
-      <div class="badge b1">⚡ React.js</div>
-      <div class="badge b2">🔧 Node.js</div>
-      <div class="badge b3">🗄️ MongoDB</div>
-      <div class="badge b4">🎨 UI/UX</div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="s-tag reveal" data-i18n="about_tag">01 — About</div>
-  <h2 class="s-title reveal" data-i18n="about_title">Về tôi</h2>
-  <div class="about-grid">
-    <div class="about-text reveal left">
-      <p data-i18n="about_p1">Xin chào! Mình là <strong>Nguyễn Mạnh</strong>, sinh viên tại <strong>Passerelles Numériques Vietnam</strong> (Đà Nẵng), đang theo đuổi vị trí <strong>Fullstack Developer Intern</strong>.</p>
-      <p data-i18n="about_p2">Hiện tại mình đang tập trung học <strong>React</strong> ở phía frontend và <strong>Node.js / Express</strong> ở phía backend, kết hợp với <strong>MySQL & MongoDB</strong> để xây dựng các dự án thực tế.</p>
-      <p data-i18n="about_p3">Ngoài việc học, mình thích tham gia các hackathon, đóng góp vào open source và liên tục cải thiện kỹ năng qua các side project.</p>
-    </div>
-    <div class="info-card reveal right">
-      <h4>// info</h4>
-      <div class="info-row"><span class="lbl" data-i18n="info_school">Trường</span><span class="val">Passerelles Numériques Việt Nam - Cao đẳng Đà Nẵng</span></div>
-      <div class="info-row"><span class="lbl" data-i18n="info_major">Chuyên ngành</span><span class="val">CNTT</span></div>
-      <div class="info-row"><span class="lbl" data-i18n="info_year">Năm học</span><span class="val">09/2023 – 10/2027</span></div>
-      <div class="info-row"><span class="lbl" data-i18n="info_loc">Vị trí</span><span class="val">Sơn Trà, Đà Nẵng</span></div>
-      <div class="info-row"><span class="lbl" data-i18n="info_status">Trạng thái</span><span class="val"><span class="pulse"></span><span data-i18n="status_val">Sinh viên</span></span></div>
-      <div class="info-row"><span class="lbl" data-i18n="info_lang">Ngôn ngữ</span><span class="val">Tiếng Việt, English</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- TECH SKILLS -->
-<section id="skills">
-  <div class="s-tag reveal" data-i18n="skills_tag">02 — Tech Skills</div>
-  <h2 class="s-title reveal" data-i18n="skills_title">Kỹ năng kỹ thuật</h2>
-  <div class="skill-cats">
-
-    <div class="skill-cat reveal">
-      <h3>🖥️ <span data-i18n="fe">Frontend</span></h3>
-      <div class="tech-grid">
-        <div class="tech-item"><i class="devicon-html5-original colored"></i><span>HTML5</span></div>
-        <div class="tech-item"><i class="devicon-css3-original colored"></i><span>CSS3</span></div>
-        <div class="tech-item"><i class="devicon-javascript-original colored"></i><span>JavaScript</span></div>
-        <div class="tech-item"><i class="devicon-typescript-original colored"></i><span>TypeScript</span></div>
-        <div class="tech-item"><i class="devicon-react-original colored"></i><span>React.js</span></div>
-        <div class="tech-item"><i class="devicon-tailwindcss-plain colored"></i><span>Tailwind</span></div>
-      </div>
-    </div>
-
-    <div class="skill-cat reveal">
-      <h3>⚙️ <span data-i18n="be">Backend</span></h3>
-      <div class="tech-grid">
-        <div class="tech-item"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></div>
-        <div class="tech-item"><i class="devicon-php-original colored"></i><span>PHP</span></div>
-        <div class="tech-item"><i class="devicon-python-original colored"></i><span>Python</span></div>
-        <div class="tech-item"><i class="devicon-java-original colored"></i><span>Java</span></div>
-      </div>
-    </div>
-
-    <div class="skill-cat reveal">
-      <h3>🗄️ Database </h3>
-      <div class="tech-grid">
-        <div class="tech-item"><i class="devicon-mysql-original colored"></i><span>MySQL</span></div>
-        <div class="tech-item"><i class="devicon-mongodb-original colored"></i><span>MongoDB</span></div>
-        <div class="tech-item"><i class="devicon-git-original colored"></i><span>Git</span></div>
-      </div>
-    </div>
-
-    <div class="skill-cat reveal">
-      <h3>🛠️ Tools & Others</h3>
-      <div class="tech-grid">
-        <div class="tech-item"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
-        <div class="tech-item"><i class="devicon-github-original icon-dark"></i><span>GitHub</span></div>
-        <div class="tech-item"><i class="devicon-figma-plain colored"></i><span>Figma</span></div>
-        <div class="tech-item"><i class="devicon-firebase-plain colored"></i><span>Firebase</span></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- SOFT SKILLS -->
-<section id="soft-skills">
-  <div class="s-tag reveal" data-i18n="soft_tag">03 — Soft Skills</div>
-  <h2 class="s-title reveal" data-i18n="soft_title">Kỹ năng mềm</h2>
-  <div class="soft-grid">
-
-    <div class="soft-card reveal">
-      <span class="soft-icon">💬</span>
-      <h4 data-i18n="sk1_t">Giao tiếp hiệu quả</h4>
-      <p data-i18n="sk1_d">Truyền đạt ý tưởng rõ ràng, lắng nghe tích cực và phản hồi mang tính xây dựng trong mọi tình huống.</p>
+  <!-- Schema.org Person JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nguyễn Mạnh",
+    "jobTitle": "Full-Stack & AI Developer",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Passerelles Numériques Vietnam (PNV)"
+    },
+    "alumniOf": "Passerelles Numériques Vietnam",
+    "email": "manh.nguyen27@student.passerellesnumeriques.org",
+    "telephone": "+84395902864",
+    "url": "https://github.com/manhnguyen270724-sudo",
+    "sameAs": [
+      "https://github.com/manhnguyen270724-sudo",
+      "https://www.facebook.com/nguyenmanh.290529"
+    ]
+  }
+  </script>
   
-    </div>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Dela+Gothic+One&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"/>
 
-    <div class="soft-card reveal">
-      <span class="soft-icon">👥</span>
-      <h4 data-i18n="sk2_t">Làm việc nhóm</h4>
-      <p data-i18n="sk2_d">Kinh nghiệm làm việc nhóm 4–6 người qua các đồ án môn học và dự án thực tế tại trường.</p>
-      
-    </div>
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body id="sb-top">
+<div class="JW8zZq_root" style="--accent:#D7261E">
+  <div class="JW8zZq_progress" aria-hidden="true"></div>
+  <svg class="JW8zZq_grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <filter id="sbGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+      <feColorMatrix type="saturate" values="0"></feColorMatrix>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#sbGrain)" opacity="0.55"></rect>
+  </svg>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="sbInk">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </svg>
 
-    <div class="soft-card reveal">
-      <span class="soft-icon">🧩</span>
-      <h4 data-i18n="sk3_t">Giải quyết vấn đề</h4>
-      <p data-i18n="sk3_d">Phân tích vấn đề theo hướng có hệ thống, tìm giải pháp sáng tạo và debug hiệu quả.</p>
-   
-    </div>
-
-    <div class="soft-card reveal">
-      <span class="soft-icon">⏰</span>
-      <h4 data-i18n="sk4_t">Quản lý thời gian</h4>
-      <p data-i18n="sk4_d">Sắp xếp công việc theo độ ưu tiên, cân bằng giữa học tập và các dự án cá nhân.</p>
-    </div>
-
-    <div class="soft-card reveal">
-      <span class="soft-icon">🎯</span>
-      <h4 data-i18n="sk5_t">Tư duy phản biện</h4>
-      <p data-i18n="sk5_d">Đánh giá thông tin một cách khách quan, đặt câu hỏi đúng chỗ và đưa ra quyết định có cơ sở.</p>
-    </div>
-
-    <div class="soft-card reveal">
-      <span class="soft-icon">📚</span>
-      <h4 data-i18n="sk6_t">Học hỏi liên tục</h4>
-      <p data-i18n="sk6_d">Luôn cập nhật công nghệ mới qua các khóa học online, đọc tài liệu và thực hành mỗi ngày.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="s-tag reveal" data-i18n="proj_tag">04 — Projects</div>
-  <h2 class="s-title reveal" data-i18n="proj_title">Dự án</h2>
-  <div class="proj-grid">
-
-    <!-- Project 1: KTX Management -->
-    <div class="proj-card reveal">
-      <div class="mockup">
-        <div class="browser-bar">
-          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          <div class="url-bar">github.com/manhnguyen270724-sudo/ktx-management</div>
-        </div>
-        <div class="browser-content mock-1">
-          <div class="m1-header">
-            <div class="m1-title" style="color:var(--text)"> <span data-i18n="p1_m">KTX System</span></div>
-            <div class="m1-btn">+ Thêm</div>
+  <div class="JW8zZq_tf" id="sb-top">
+    <!-- NAVIGATION HEADER -->
+    <header class="JW8zZq_nav" data-pf-section="Menu">
+      <div class="JW8zZq_wrap JW8zZq_nav-in">
+        <a class="JW8zZq_logo" href="#sb-top">
+          <img src="image/logo.svg" alt="NM Logo" class="JW8zZq_brand-logo" width="34" height="34"/>
+          <div class="JW8zZq_logo-text">
+            <b>Nguyễn Mạnh</b>
+            <span>PORTFOLIO</span>
           </div>
-          <div class="m1-task"><div class="m1-check done"></div><div class="m1-text done">Quản lý phòng & sinh viên</div></div>
-          <div class="m1-task"><div class="m1-check done"></div><div class="m1-text done">Đăng ký / trả phòng online</div></div>
-          <div class="m1-task"><div class="m1-check"></div><div class="m1-text">Thống kê doanh thu</div></div>
-          <div class="m1-task"><div class="m1-check"></div><div class="m1-text">Báo cáo vi phạm nội quy</div></div>
-        </div>
-      </div>
-      <div class="proj-body">
-        <div class="proj-num">01 / PROJECT</div>
-        <h3 data-i18n="p1_t">Quản lý Ký túc xá</h3>
-        <p data-i18n="p1_d">Hệ thống quản lý KTX toàn diện: đăng ký phòng, quản lý sinh viên, theo dõi vi phạm và thống kê doanh thu theo tháng.</p>
-        <div class="stack-tags">
-          <span class="stag">JavaScript</span><span class="stag">HTML/CSS</span>
-          <span class="stag">MySQL</span><span class="stag">PHP</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/manhnguyen270724-sudo/ktx-management" target="_blank" class="plink">→ GitHub</a>
-          <a href="https://github.com/manhnguyen270724-sudo/webktx" target="_blank" class="plink">→ Web KTX</a>
-        </div>
-      </div>
-    </div>
+        </a>
+        <nav aria-label="Menu" class="JW8zZq_nav-box">
+          <ul class="JW8zZq_nav-links">
+            <li><a class="JW8zZq_cur" href="#sb-top" data-i18n="nav_home">Trang chủ</a></li>
+            <li><a href="#sb-about" data-i18n="nav_about">Giới thiệu</a></li>
+            <li><a href="#sb-work" data-i18n="nav_work">Dự án</a></li>
+            <li><a href="#sb-certs" data-i18n="nav_certs">Chứng chỉ</a></li>
+            <li><a href="#sb-services" data-i18n="nav_services">Chuyên môn</a></li>
+            <li><a href="#sb-process" data-i18n="nav_process">Quy trình</a></li>
+            <li><a href="#sb-contact" data-i18n="nav_contact">Liên hệ</a></li>
+          </ul>
 
-    <!-- Project 2: Room Hotel Laravel -->
-    <div class="proj-card reveal">
-      <div class="mockup">
-        <div class="browser-bar">
-          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          <div class="url-bar">github.com/manhnguyen270724-sudo/Room-hotel_-laravel</div>
+          <div class="JW8zZq_nav-actions">
+            <!-- Language Switcher -->
+            <div class="lang-toggle-scrapbook" role="group" aria-label="Language selection">
+              <button type="button" class="lang-btn active" data-lang="vi" aria-label="Tiếng Việt">VI</button>
+              <span class="lang-divider">/</span>
+              <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+            </div>
+
+            <!-- Download CV Button -->
+            <a class="JW8zZq_btn-sketch JW8zZq_cv-btn" href="Nguyen_Manh_CV.pdf" download="Nguyen_Manh_CV.pdf" data-i18n-title="btn_cv_tooltip" title="Tải CV Nguyễn Mạnh (PDF)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="btn_cv">Tải CV</span>
+            </a>
+
+            <!-- Contact CTA -->
+            <a class="JW8zZq_btn-sketch JW8zZq_nav-cta" href="#sb-contact">
+              <span data-i18n="nav_contact_cta">Liên hệ ngay</span><!-- -->
+              <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">
+                <path d="M1 7h19M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </div>
+        </nav>
+        <button class="JW8zZq_burger" type="button" aria-label="Mở menu" aria-expanded="false"><i></i></button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="JW8zZq_hero" aria-label="Nguyễn Mạnh">
+      <div class="JW8zZq_stage">
+        <svg class="JW8zZq_string" viewBox="0 0 1200 760" aria-hidden="true">
+          <path class="JW8zZq_ghost" d="M70 210 C 160 150, 220 150, 300 175"></path>
+          <path pathLength="1" d="M215 438 C 170 370, 220 300, 265 258 C 295 222, 282 196, 300 175 C 460 70, 700 30, 885 68 C 990 92, 965 205, 1035 308"></path>
+        </svg>
+        <div class="JW8zZq_st JW8zZq_word-w" style="--x:600;--y:118;--dp:-0.35">
+          <h1 class="JW8zZq_word JW8zZq_ink" style="--fit:1" aria-label="PORTFOLIO – Nguyễn Mạnh, Full-Stack / AI Developer">
+            <span class="JW8zZq_row" aria-hidden="true">
+              <span class="JW8zZq_ltr" style="--i:0">P</span>
+              <span class="JW8zZq_ltr-dot" style="--i:1"></span>
+              <span class="JW8zZq_ltr" style="--i:2">R</span>
+              <span class="JW8zZq_ltr" style="--i:3">T</span>
+            </span>
+            <span class="JW8zZq_row" aria-hidden="true">
+              <span class="JW8zZq_ltr" style="--i:4">F</span>
+              <span class="JW8zZq_ltr" style="--i:5">O</span>
+              <span class="JW8zZq_ltr" style="--i:6">L</span>
+              <span class="JW8zZq_ltr" style="--i:7">I</span>
+              <span class="JW8zZq_ltr" style="--i:8">O</span>
+            </span>
+          </h1>
         </div>
-        <div class="browser-content mock-2">
-          <div class="m2-nav"><div class="m2-logo"></div><div class="m2-search"></div><div class="m2-cart">🏨</div></div>
-          <div class="m2-grid">
-            <div class="m2-item"><div class="m2-img" style="background:#7c3aed33">🛏️</div><div class="m2-info"><div class="m2-name">Phòng Deluxe</div><div class="m2-price">800k/đêm</div></div></div>
-            <div class="m2-item"><div class="m2-img" style="background:#0d948855">🌊</div><div class="m2-info"><div class="m2-name">Phòng View Biển</div><div class="m2-price">1.2M/đêm</div></div></div>
-            <div class="m2-item"><div class="m2-img" style="background:#f59e0b33">👑</div><div class="m2-info"><div class="m2-name">Suite VIP</div><div class="m2-price">2.5M/đêm</div></div></div>
-            <div class="m2-item"><div class="m2-img" style="background:#ef444433">🏡</div><div class="m2-info"><div class="m2-name">Phòng Standard</div><div class="m2-price">500k/đêm</div></div></div>
-            <div class="m2-item"><div class="m2-img" style="background:#06b6d433">✨</div><div class="m2-info"><div class="m2-name">Phòng Superior</div><div class="m2-price">950k/đêm</div></div></div>
-            <div class="m2-item"><div class="m2-img" style="background:#84cc1633">🌿</div><div class="m2-info"><div class="m2-name">Phòng Garden</div><div class="m2-price">750k/đêm</div></div></div>
+        <div class="JW8zZq_st JW8zZq_pin-w" style="--x:287;--y:162;--dp:0.8" aria-hidden="true"><span class="JW8zZq_pin" style="--dl:1.2s"></span></div>
+        <div class="JW8zZq_st JW8zZq_pin-w" style="--x:1022;--y:295;--dp:0.9" aria-hidden="true"><span class="JW8zZq_pin JW8zZq_blue" style="--dl:1.3s"></span></div>
+        <div class="JW8zZq_st JW8zZq_role" style="--y:548;--dp:0.2">
+          <span class="JW8zZq_hand" data-i18n="hero_role">Full-Stack / AI Dev</span>
+          <svg viewBox="0 0 330 26" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M6 16 C 80 6, 170 8, 322 12 M40 22 C 120 16, 210 18, 290 19"></path>
+          </svg>
+        </div>
+        <div class="JW8zZq_st JW8zZq_n1" style="--x:790;--y:52;--dp:1">
+          <div class="JW8zZq_note JW8zZq_n-yellow" style="--w:200;--h:118;--r:7deg;--dl:.7s">
+            <span class="JW8zZq_pin" aria-hidden="true"></span>
+            <div class="JW8zZq_name">Nguyễn<!-- --> <em>Mạnh</em></div>
+            <small data-i18n="hero_city">Đà Nẵng · học, xây dựng &amp; tiến bộ mỗi ngày</small>
+          </div>
+        </div>
+        <div class="JW8zZq_st JW8zZq_n3" style="--x:186;--y:250;--dp:0.8">
+          <div class="JW8zZq_note JW8zZq_n-yellow" style="--w:160;--h:126;--r:-11deg;--dl:.85s">
+            <span class="JW8zZq_pin" aria-hidden="true"></span>
+            <div data-i18n="hero_todo_title">Hôm nay có gì?</div>
+            <ul>
+              <li><s data-i18n="hero_todo_1">học công nghệ mới</s> ✓</li>
+              <li data-i18n="hero_todo_2">biến ý tưởng thành code</li>
+              <li data-i18n="hero_todo_3">debug &amp; tối ưu RAG/AI!</li>
+            </ul>
+          </div>
+        </div>
+        <div class="JW8zZq_st JW8zZq_n2" style="--x:116;--y:428;--dp:1.2">
+          <div class="JW8zZq_note JW8zZq_n-blue" style="--w:200;--h:132;--r:-6deg;--dl:1s">
+            <span class="JW8zZq_pin" aria-hidden="true"></span>
+            <div data-i18n="hero_quote">“Biến ý tưởng thành sản phẩm!”</div>
+            <small data-i18n="hero_quote_by">— Mạnh — ghi chú giữa giờ coding</small>
+          </div>
+        </div>
+        <div class="JW8zZq_st JW8zZq_n4" style="--x:960;--y:300;--dp:0.9">
+          <div class="JW8zZq_note JW8zZq_n-pink" style="--w:164;--h:140;--r:5deg;--dl:1.15s">
+            <span class="JW8zZq_pin JW8zZq_blue JW8zZq_n4-pin" aria-hidden="true"></span>
+            <div class="JW8zZq_big" data-i18n="hero_status">Full-Stack &amp; AI</div>
+            <small data-i18n="hero_seeking">Sẵn sàng nhận cơ hội việc làm</small>
+          </div>
+        </div>
+        <div class="JW8zZq_st JW8zZq_anno a1" style="--x:20;--y:64;--dp:0.5">
+          <div class="JW8zZq_anno-in" style="--dl:1.6s">
+            <b>CAIGent AI Platform</b>
+            <p data-i18n="hero_anno_1">RAG, Ollama, NestJS, Python &amp; Qdrant…</p>
+            <svg viewBox="0 0 90 60" aria-hidden="true"><path d="M8 6 C 20 40, 50 52, 82 46 M70 36 L 83 46 L 70 55"></path></svg>
+          </div>
+        </div>
+        <div class="JW8zZq_st JW8zZq_anno a2" style="--x:10;--y:580;--dp:0.5">
+          <div class="JW8zZq_anno-in" style="--dl:1.75s">
+            <svg viewBox="0 0 90 60" aria-hidden="true" style="margin:0 0 4px 120px"><path d="M10 54 C 30 20, 60 10, 84 8 M72 2 L 84 8 L 74 18"></path></svg>
+            <b>EduPulse MERN</b>
+            <p data-i18n="hero_anno_2">React.js, Node.js, Express &amp; MongoDB…</p>
+          </div>
+        </div>
+        <div class="JW8zZq_st JW8zZq_anno a3" style="--x:930;--y:462;--dp:0.5">
+          <div class="JW8zZq_anno-in" style="--dl:1.9s">
+            <svg viewBox="0 0 90 60" aria-hidden="true"><path d="M80 54 C 60 30, 40 14, 10 8 M22 0 L 9 8 L 20 18"></path></svg>
+            <b>Ai Lên Bảng? 3D</b>
+            <p data-i18n="hero_anno_3">TypeScript, Three.js &amp; 3D Animation…</p>
+          </div>
+        </div>
+        <div class="JW8zZq_st JW8zZq_badge" style="--x:1040;--y:60;--dp:0.6" aria-hidden="true">
+          <svg viewBox="0 0 140 140">
+            <defs><path id="sbCirc" d="M70 70 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"></path></defs>
+            <text><textPath id="badge-textpath" href="#sbCirc" textLength="336" lengthAdjust="spacingAndGlyphs">FULL-STACK &amp; AI DEVELOPER • 2026 • PNV • </textPath></text>
+          </svg>
+          <span class="JW8zZq_core"><i></i></span>
+        </div>
+        <svg class="JW8zZq_st JW8zZq_stain" style="--x:760;--y:600;--dp:0.3" viewBox="0 0 170 170" aria-hidden="true">
+          <circle cx="85" cy="85" r="66" stroke-width="6"></circle>
+          <circle cx="86" cy="83" r="58" stroke-width="1"></circle>
+        </svg>
+        <div class="JW8zZq_st JW8zZq_pill-w" style="--y:668">
+          <a class="JW8zZq_scrollpill" href="#sb-about">
+            <span class="JW8zZq_mouse" aria-hidden="true"></span>
+            <span data-i18n="hero_scroll">Cuộn xuống để khám phá</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE BANNERS -->
+    <div class="JW8zZq_marqs" aria-hidden="true">
+      <div class="JW8zZq_marq">
+        <div class="JW8zZq_marq-track">
+          <div class="JW8zZq_marq-group">
+            <span>REACT &amp; TYPESCRIPT</span>
+            <svg class="JW8zZq_star" viewBox="0 0 20 20"><path d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5z" fill="currentColor"></path></svg>
+            <span>NESTJS &amp; NODE.JS</span>
+            <svg class="JW8zZq_star" viewBox="0 0 20 20"><path d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5z" fill="currentColor"></path></svg>
+            <span>PYTHON &amp; LLMS</span>
+            <svg class="JW8zZq_star" viewBox="0 0 20 20"><path d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5z" fill="currentColor"></path></svg>
+            <span>RAG &amp; VECTOR SEARCH (QDRANT)</span>
+            <svg class="JW8zZq_star" viewBox="0 0 20 20"><path d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5z" fill="currentColor"></path></svg>
+            <span>PHP &amp; LARAVEL &amp; MYSQL</span>
+            <svg class="JW8zZq_star" viewBox="0 0 20 20"><path d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5z" fill="currentColor"></path></svg>
+          </div>
+          <div class="JW8zZq_marq-group">
+            <span>REACT &amp; TYPESCRIPT</span>
+            <svg class="JW8zZq_star" viewBox="0 0 20 20"><path d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5z" fill="currentColor"></path></svg>
+            <span>NESTJS &amp; NODE.JS</span>
+            <svg class="JW8zZq_star" viewBox="0 0 20 20"><path d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5z" fill="currentColor"></path></svg>
+            <span>PYTHON &amp; LLMS</span>
+            <svg class="JW8zZq_star" viewBox="0 0 20 20"><path d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5z" fill="currentColor"></path></svg>
+            <span>RAG &amp; VECTOR SEARCH (QDRANT)</span>
+            <svg class="JW8zZq_star" viewBox="0 0 20 20"><path d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5z" fill="currentColor"></path></svg>
+            <span>PHP &amp; LARAVEL &amp; MYSQL</span>
+            <svg class="JW8zZq_star" viewBox="0 0 20 20"><path d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5z" fill="currentColor"></path></svg>
           </div>
         </div>
       </div>
-      <div class="proj-body">
-        <div class="proj-num">02 / PROJECT</div>
-        <h3 data-i18n="p2_t">Quản lý Khách sạn</h3>
-        <p data-i18n="p2_d">Ứng dụng Laravel quản lý phòng khách sạn: đặt phòng online, quản lý check-in/out, phân loại phòng và báo cáo doanh thu.</p>
-        <div class="stack-tags">
-          <span class="stag">Laravel</span><span class="stag">PHP</span>
-          <span class="stag">MySQL</span><span class="stag">Blade</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/manhnguyen270724-sudo/Room-hotel_-laravel" target="_blank" class="plink">→ GitHub</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Project 3: Library MVC -->
-    <div class="proj-card reveal">
-      <div class="mockup">
-        <div class="browser-bar">
-          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          <div class="url-bar">github.com/manhnguyen270724-sudo/library_mvc_project</div>
-        </div>
-        <div class="browser-content mock-3">
-          <div class="api-line"><span class="api-status">📚</span> <span class="api-method">GET</span> <span class="api-path">/books</span> <span class="api-desc">// Danh sách sách</span></div>
-          <div class="api-line"><span class="api-status">✅</span> <span class="api-method" style="color:#10b981">POST</span> <span class="api-path">/borrow</span> <span class="api-desc">// Mượn sách</span></div>
-          <div class="api-line"><span class="api-status">🔄</span> <span class="api-method" style="color:#f59e0b">PUT</span> <span class="api-path">/return/:id</span> <span class="api-desc">// Trả sách</span></div>
-          <div class="api-line"><span class="api-status">👤</span> <span class="api-method">GET</span> <span class="api-path">/members</span> <span class="api-desc">// Thành viên</span></div>
-          <div class="api-line"><span class="api-status">📊</span> <span class="api-method">GET</span> <span class="api-path">/reports</span> <span class="api-desc">// Báo cáo</span></div>
-          <div class="api-line"><span class="api-status">🔐</span> <span class="api-method" style="color:#10b981">POST</span> <span class="api-path">/auth/login</span> <span class="api-desc">// Đăng nhập</span></div>
-        </div>
-      </div>
-      <div class="proj-body">
-        <div class="proj-num">03 / PROJECT</div>
-        <h3 data-i18n="p3_t">Quản lý Thư viện MVC</h3>
-        <p data-i18n="p3_d">Hệ thống quản lý thư viện theo mô hình MVC: mượn/trả sách, quản lý thành viên, tìm kiếm nâng cao và báo cáo thống kê.</p>
-        <div class="stack-tags">
-          <span class="stag">PHP</span><span class="stag">MVC</span>
-          <span class="stag">MySQL</span><span class="stag">Bootstrap</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/manhnguyen270724-sudo/library_mvc_project" target="_blank" class="plink">→ GitHub</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Project 4: Office PHP -->
-    <div class="proj-card reveal">
-      <div class="mockup">
-        <div class="browser-bar">
-          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          <div class="url-bar">github.com/manhnguyen270724-sudo/office_PHP</div>
-        </div>
-        <div class="browser-content mock-4">
-          <div class="chat-header">
-            <div class="chat-av">🏢</div>
-            <div><div class="chat-name">Office Manager</div><div class="chat-status">● Hệ thống đang chạy</div></div>
+      <div class="JW8zZq_marq JW8zZq_b">
+        <div class="JW8zZq_marq-track">
+          <div class="JW8zZq_marq-group">
+            <span data-i18n="marq1">tò mò để học, bắt tay để hiểu</span><span>✦</span>
+            <span data-i18n="marq2">từng dòng code, từng bước tiến</span><span>✦</span>
+            <span data-i18n="marq3">làm cho chạy, sửa cho tốt</span><span>✦</span>
+            <span data-i18n="marq4">bug hôm nay, bài học ngày mai</span><span>✦</span>
           </div>
-          <div class="msg"><div class="msg-av">👥</div><div class="msg-bubble">Quản lý nhân viên & phòng ban</div></div>
-          <div class="msg me"><div class="msg-av" style="background:var(--accent)">📋</div><div class="msg-bubble">Chấm công & lương tự động</div></div>
-          <div class="msg"><div class="msg-av">📊</div><div class="msg-bubble">Báo cáo tổng hợp theo tháng</div></div>
-          <div class="msg me"><div class="msg-av" style="background:var(--accent)">🔐</div><div class="msg-bubble">Phân quyền admin / nhân viên</div></div>
-        </div>
-      </div>
-      <div class="proj-body">
-        <div class="proj-num">04 / PROJECT</div>
-        <h3 data-i18n="p4_t">Quản lý Văn phòng</h3>
-        <p data-i18n="p4_d">Phần mềm quản lý văn phòng PHP: quản lý nhân viên, phòng ban, chấm công, tính lương và phân quyền theo vai trò.</p>
-        <div class="stack-tags">
-          <span class="stag">PHP</span><span class="stag">MySQL</span>
-          <span class="stag">HTML/CSS</span><span class="stag">JavaScript</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/manhnguyen270724-sudo/office_PHP" target="_blank" class="plink">→ GitHub</a>
-          <a href="https://github.com/manhnguyen270724-sudo/PHP_PROJECT" target="_blank" class="plink">→ PHP Project</a>
+          <div class="JW8zZq_marq-group">
+            <span data-i18n="marq1">tò mò để học, bắt tay để hiểu</span><span>✦</span>
+            <span data-i18n="marq2">từng dòng code, từng bước tiến</span><span>✦</span>
+            <span data-i18n="marq3">làm cho chạy, sửa cho tốt</span><span>✦</span>
+            <span data-i18n="marq4">bug hôm nay, bài học ngày mai</span><span>✦</span>
+          </div>
         </div>
       </div>
     </div>
 
+    <!-- ABOUT SECTION -->
+    <section class="JW8zZq_sec" id="sb-about" data-pf-section="about">
+      <div class="JW8zZq_wrap JW8zZq_about">
+        <div class="JW8zZq_rev-l JW8zZq_pol-w" data-reveal="true">
+          <svg class="JW8zZq_crown" viewBox="0 0 70 56" aria-hidden="true">
+            <path pathLength="1" d="M8 46 L 4 12 L 22 28 L 34 4 L 46 26 L 64 10 L 60 46 Z"></path>
+          </svg>
+          <figure class="JW8zZq_polaroid JW8zZq_paper-sh">
+            <span class="JW8zZq_tape" aria-hidden="true"></span>
+            <div class="JW8zZq_ph">
+              <img src="image/Profile.png" alt="Nguyễn Mạnh" loading="lazy" style="object-position: top center;"/>
+            </div>
+            <figcaption class="JW8zZq_cap" data-i18n="about_photo_cap">Nguyễn Mạnh — Full-Stack &amp; AI Developer</figcaption>
+          </figure>
+        </div>
+
+        <div class="JW8zZq_rev" data-reveal="true" style="--d:1">
+          <span class="JW8zZq_kicker" data-i18n="about_kicker">Về mình</span>
+          <h2 class="JW8zZq_hello" data-i18n="about_hello">Xin chào,<br/>mình là <span class="JW8zZq_mark">Nguyễn Mạnh</span></h2>
+          <p class="JW8zZq_lead" data-i18n="about_p1">Chào bạn, mình là Mạnh — sinh viên ngành Kỹ thuật Phần mềm tại Passerelles Numériques Vietnam (PNV, Đà Nẵng). Mình đam mê phát triển phần mềm Full-stack và nghiên cứu ứng dụng AI vào các sản phẩm thực tế.</p>
+          <p class="JW8zZq_lead" data-i18n="about_p2">Trong kỳ thực tập AI R&amp;D tại Hodfords Viet Nam, mình đã trực tiếp tham gia phát triển nền tảng CAIGent với các quy trình RAG đa repo, phân quyền an toàn, tích hợp luồng đặt lịch Calendly, và đánh giá hiệu năng các mô hình LLM local (Ollama, vLLM, DeepSeek).</p>
+          <p class="JW8zZq_lead" data-i18n="about_p3">Mình luôn chú trọng viết code sạch, giải quyết vấn đề có phương pháp, và chủ động giao tiếp tiếng Anh hiệu quả trong môi trường quốc tế. Hiện mình đang tìm kiếm cơ hội thực tập và làm việc chính thức để đóng góp giá trị lâu dài.</p>
+          
+          <div class="JW8zZq_chips">
+            <svg class="JW8zZq_arrow" viewBox="0 0 36 24" aria-hidden="true"><path d="M2 4 C 6 16, 18 18, 32 14 M24 6 L 33 14 L 24 20"></path></svg>
+            <span class="JW8zZq_chip">Full-Stack Development</span>
+            <span class="JW8zZq_chip">AI &amp; RAG Engineering</span>
+            <span class="JW8zZq_chip">Vector Search (Qdrant)</span>
+            <span class="JW8zZq_chip">REST APIs &amp; Microservices</span>
+          </div>
+
+          <div class="JW8zZq_tools">
+            <b data-i18n="about_tools_title">Kỹ năng công nghệ:</b>
+            <span>React</span><span aria-hidden="true">·</span>
+            <span>TypeScript</span><span aria-hidden="true">·</span>
+            <span>NestJS</span><span aria-hidden="true">·</span>
+            <span>Python</span><span aria-hidden="true">·</span>
+            <span>PHP / Laravel</span><span aria-hidden="true">·</span>
+            <span>Java</span><span aria-hidden="true">·</span>
+            <span>MySQL / PostgreSQL</span><span aria-hidden="true">·</span>
+            <span>Qdrant (Vector DB)</span><span aria-hidden="true">·</span>
+            <span>Ollama / vLLM</span><span aria-hidden="true">·</span>
+            <span>Git / Jira</span>
+          </div>
+
+          <div style="margin-top: 24px; display: flex; gap: 14px; flex-wrap: wrap;">
+            <a class="JW8zZq_btn-sketch" href="Nguyen_Manh_CV.pdf" download="Nguyen_Manh_CV.pdf">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="btn_cv_full">Tải Hồ Sơ CV (PDF)</span>
+            </a>
+            <a class="JW8zZq_btn-sketch" href="https://github.com/manhnguyen270724-sudo" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>GitHub Profile</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="JW8zZq_vline" aria-hidden="true"></div>
+
+        <div class="JW8zZq_stats">
+          <div class="JW8zZq_stat JW8zZq_rev" data-reveal="true" style="--d:2">
+            <div class="JW8zZq_num"><span>3+</span></div>
+            <p data-i18n="stat1_label">Tháng thực tập AI R&amp;D tại Hodfords</p>
+          </div>
+          <div class="JW8zZq_stat JW8zZq_rev" data-reveal="true" style="--d:3">
+            <div class="JW8zZq_num"><span>8+</span></div>
+            <p data-i18n="stat2_label">Dự án mã nguồn mở &amp; thực tế</p>
+          </div>
+          <div class="JW8zZq_stat JW8zZq_rev" data-reveal="true" style="--d:4">
+            <div class="JW8zZq_num"><span>2027</span></div>
+            <p data-i18n="stat3_label">Năm tốt nghiệp &amp; làm việc toàn thời gian</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECOMMENDATION POSTCARD FROM HODFORDS -->
+      <div class="JW8zZq_wrap JW8zZq_testimonial-wrap JW8zZq_rev" data-reveal="true">
+        <div class="JW8zZq_postcard JW8zZq_paper-sh">
+          <span class="JW8zZq_tape JW8zZq_tape-top-left" aria-hidden="true"></span>
+          <span class="JW8zZq_tape JW8zZq_tape-top-right" aria-hidden="true"></span>
+          
+          <div class="JW8zZq_postcard-inner">
+            <div class="JW8zZq_postcard-content">
+              <div class="JW8zZq_post-badge" data-i18n="testimonial_badge">Thư Giới Thiệu &amp; Đánh Giá</div>
+              <blockquote class="JW8zZq_post-quote">
+                “<span data-i18n="testimonial_quote">Mạnh luôn làm việc theo tiêu chuẩn chuyên nghiệp trong suốt quá trình thực tập. Em chủ động giao tiếp bằng tiếng Anh với các bên liên quan tại Vương quốc Anh (UK), báo cáo tiến độ hàng ngày mà không cần nhắc nhở, sớm nêu lên các điểm nghẽn kèm giải pháp đề xuất thay vì chỉ báo lỗi, và phối hợp công việc rất tốt với các lập trình viên khác trong nhóm. Kỹ năng debug của em rất có phương pháp — em đã truy tìm lỗi nhận diện ngôn ngữ AI ngắt quãng về tận nguyên nhân gốc rễ trong cấu hình persona và phân biệt rõ ràng giữa bản vá tạm thời với giải pháp xử lý triệt để. Em sẽ là một nhân tố giá trị cho bất kỳ đội ngũ phát triển nào.</span>”
+              </blockquote>
+              <div class="JW8zZq_post-meta">
+                <div class="JW8zZq_post-avatar">OA</div>
+                <div>
+                  <h4 class="JW8zZq_post-author" data-i18n="testimonial_author">Orlando Adam</h4>
+                  <p class="JW8zZq_post-role" data-i18n="testimonial_role">Manager / Reviewer — Hodfords Viet Nam</p>
+                  <small class="JW8zZq_post-email">orlando.adam@hodfords.com</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="JW8zZq_postcard-stamp">
+              <span class="stamp-border">★ HODFORDS VIET NAM ★</span>
+              <span class="stamp-date">AI R&amp;D INTERN 2026</span>
+              <div class="stamp-verified">✓ VERIFIED MENTOR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / PROJECTS SECTION -->
+    <section class="JW8zZq_sec JW8zZq_sec-work" id="sb-work" data-pf-section="work">
+      <div class="JW8zZq_wrap">
+        <div class="JW8zZq_proj-head JW8zZq_rev" data-reveal="true">
+          <div>
+            <span class="JW8zZq_kicker" data-i18n="work_kicker">Tuyển tập dự án 2024 — 2026</span>
+            <h2 class="JW8zZq_h2" data-i18n="work_title">Dự án <span class="JW8zZq_mark">thực tế</span></h2>
+            <svg class="JW8zZq_scribble" viewBox="0 0 180 18" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M4 12 C 50 4, 110 4, 176 9"></path>
+            </svg>
+          </div>
+          <p data-i18n="work_intro">Các dự án cá nhân, dự án nhóm và sản phẩm nghiên cứu thực tế. Bấm vào từng thẻ để xem chi tiết kiến trúc, công nghệ và kết quả.</p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="JW8zZq_tabs" role="group" aria-label="Lọc dự án theo lĩnh vực">
+          <button type="button" class="JW8zZq_tab JW8zZq_on" data-cat="all" aria-pressed="true"><span data-i18n="tab_all">Tất cả</span> <sup>8</sup></button>
+          <button type="button" class="JW8zZq_tab" data-cat="AI & R&D" aria-pressed="false"><span data-i18n="tab_ai">AI &amp; R&amp;D</span> <sup>2</sup></button>
+          <button type="button" class="JW8zZq_tab" data-cat="Full-stack Web" aria-pressed="false"><span data-i18n="tab_fullstack">Full-stack Web</span> <sup>3</sup></button>
+          <button type="button" class="JW8zZq_tab" data-cat="PHP & MVC" aria-pressed="false"><span data-i18n="tab_php">PHP &amp; MVC</span> <sup>2</sup></button>
+          <button type="button" class="JW8zZq_tab" data-cat="Mobile" aria-pressed="false"><span data-i18n="tab_mobile">Mobile</span> <sup>1</sup></button>
+        </div>
+
+        <!-- Project grid -->
+        <div class="JW8zZq_pgrid" data-reveal="true" id="projects-grid">
+          <!-- Dynamically populated or static rendered -->
+        </div>
+
+        <!-- More / Download CV buttons -->
+        <div class="JW8zZq_more JW8zZq_rev" data-reveal="true">
+          <div class="JW8zZq_more-btns">
+            <a class="JW8zZq_btn-sketch" href="Nguyen_Manh_CV.pdf" download="Nguyen_Manh_CV.pdf">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="work_cv_btn">Tải CV (PDF)</span>
+            </a>
+            <a class="JW8zZq_btn-sketch" href="https://github.com/manhnguyen270724-sudo" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span data-i18n="work_github_btn">Xem tất cả trên GitHub</span><!-- -->
+              <svg width="18" height="12" viewBox="0 0 22 14" aria-hidden="true">
+                <path d="M1 7h19M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES RUNNING SECTION -->
+    <section class="JW8zZq_sec" id="sb-certs" data-pf-section="certs" style="background: rgba(247, 245, 240, 0.6); border-top: 1px dashed rgba(22,21,19,0.15); border-bottom: 1px dashed rgba(22,21,19,0.15);">
+      <div class="JW8zZq_wrap">
+        <div class="JW8zZq_proj-head JW8zZq_rev" data-reveal="true">
+          <div>
+            <span class="JW8zZq_kicker" data-i18n="cert_kicker">Chứng chỉ &amp; Chuyên môn</span>
+            <h2 class="JW8zZq_h2" data-i18n="cert_title">Chứng chỉ <span class="JW8zZq_mark">Google &amp; Coursera</span></h2>
+            <svg class="JW8zZq_scribble" viewBox="0 0 180 18" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M4 12 C 50 4, 110 4, 176 9"></path>
+            </svg>
+          </div>
+          <p data-i18n="cert_intro">Các chứng chỉ chuyên môn quốc tế được Google và Coursera cấp chứng nhận. Di chuột để tạm dừng.</p>
+        </div>
+
+        <div class="JW8zZq_cert-wrap">
+          <div class="JW8zZq_cert-track">
+            <!-- Cert: AI for Brainstorming & Planning -->
+            <div class="JW8zZq_cert-card">
+              <span class="JW8zZq_cert-tape" ></span>
+              <div class="JW8zZq_cert-img-wrap">
+                <img src="image/cert_coursera_ai_for_brainstorming_and_planning.png" alt="AI for Brainstorming & Planning" loading="lazy"/>
+                <span class="JW8zZq_cert-badge" >Google · Coursera</span>
+              </div>
+              <div class="JW8zZq_cert-info">
+                <div>
+                  <span class="JW8zZq_cert-issuer">Google Career Certificates · Nov 23, 2026</span>
+                  <h3 class="JW8zZq_cert-title">AI for Brainstorming & Planning</h3>
+                  <p class="JW8zZq_cert-desc" data-desc-vi="Kỹ thuật ứng dụng AI để Brainstorming, lập kế hoạch chiến lược, tối ưu hóa ý tưởng và giải quyết bài toán nghiệp vụ." data-desc-en="Applying generative AI for structured brainstorming, strategic project planning, idea synthesis, and business problem-solving.">Kỹ thuật ứng dụng AI để Brainstorming, lập kế hoạch chiến lược, tối ưu hóa ý tưởng và giải quyết bài toán nghiệp vụ.</p>
+                </div>
+                <div class="JW8zZq_cert-footer">
+                  <span style="font-weight: 700; font-size: 13px; color: var(--accent, #D7261E);">✓ Verified</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="certificate/Coursera AI for Brainstorming and Planning.pdf" target="_blank" rel="noopener" data-i18n="cert_view_pdf">Xem PDF gốc →</a> <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="https://coursera.org/verify/UQ62XY4LIFJW" target="_blank" rel="noopener" style="margin-left:6px;" title="Xác minh trực tuyến Coursera">Online Verify ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cert: Google AI Essentials -->
+            <div class="JW8zZq_cert-card">
+              <span class="JW8zZq_cert-tape" style="transform: rotate(2deg); left: auto; right: 30px;"></span>
+              <div class="JW8zZq_cert-img-wrap">
+                <img src="image/cert_coursera_google_ai_essentials.png" alt="Google AI Essentials" loading="lazy"/>
+                <span class="JW8zZq_cert-badge" >Google · Coursera</span>
+              </div>
+              <div class="JW8zZq_cert-info">
+                <div>
+                  <span class="JW8zZq_cert-issuer">Google Career Certificates · Apr 19, 2025</span>
+                  <h3 class="JW8zZq_cert-title">Google AI Essentials</h3>
+                  <p class="JW8zZq_cert-desc" data-desc-vi="Nắm vững các công cụ AI tạo sinh (GenAI), kỹ thuật Prompt Engineering, tối ưu quy trình làm việc và ứng dụng AI có đạo đức trong lập trình." data-desc-en="Mastering Generative AI tools, advanced prompt engineering, workflow automation, and ethical AI integration in modern software engineering.">Nắm vững các công cụ AI tạo sinh (GenAI), kỹ thuật Prompt Engineering, tối ưu quy trình làm việc và ứng dụng AI có đạo đức trong lập trình.</p>
+                </div>
+                <div class="JW8zZq_cert-footer">
+                  <span style="font-weight: 700; font-size: 13px; color: var(--accent, #D7261E);">✓ Verified</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="certificate/Coursera Google AI Essentials.pdf" target="_blank" rel="noopener" data-i18n="cert_view_pdf">Xem PDF gốc →</a> <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="https://coursera.org/verify/1HBJRYO0E2A9" target="_blank" rel="noopener" style="margin-left:6px;" title="Xác minh trực tuyến Coursera">Online Verify ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cert: Google AI Fundamentals -->
+            <div class="JW8zZq_cert-card">
+              <span class="JW8zZq_cert-tape" ></span>
+              <div class="JW8zZq_cert-img-wrap">
+                <img src="image/cert_coursera_google_ai_fundamentals.png" alt="Google AI Fundamentals" loading="lazy"/>
+                <span class="JW8zZq_cert-badge" >Google · Coursera</span>
+              </div>
+              <div class="JW8zZq_cert-info">
+                <div>
+                  <span class="JW8zZq_cert-issuer">Google Career Certificates · Nov 23, 2026</span>
+                  <h3 class="JW8zZq_cert-title">Google AI Fundamentals</h3>
+                  <p class="JW8zZq_cert-desc" data-desc-vi="Nguyên lý cốt lõi của Trí tuệ Nhân tạo, Machine Learning, mạng neural, xử lý dữ liệu và ứng dụng AI trong quy trình phát triển phần mềm." data-desc-en="Core principles of Artificial Intelligence, Machine Learning foundations, neural representations, and applied AI in development workflows.">Nguyên lý cốt lõi của Trí tuệ Nhân tạo, Machine Learning, mạng neural, xử lý dữ liệu và ứng dụng AI trong quy trình phát triển phần mềm.</p>
+                </div>
+                <div class="JW8zZq_cert-footer">
+                  <span style="font-weight: 700; font-size: 13px; color: var(--accent, #D7261E);">✓ Verified</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="certificate/Coursera Google AI Fundamentals.pdf" target="_blank" rel="noopener" data-i18n="cert_view_pdf">Xem PDF gốc →</a> <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="https://coursera.org/verify/MXN85207R0HE" target="_blank" rel="noopener" style="margin-left:6px;" title="Xác minh trực tuyến Coursera">Online Verify ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cert: Google UX Design Professional -->
+            <div class="JW8zZq_cert-card">
+              <span class="JW8zZq_cert-tape" style="transform: rotate(2deg); left: auto; right: 30px;"></span>
+              <div class="JW8zZq_cert-img-wrap">
+                <img src="image/cert_coursera_google_ux.png" alt="Google UX Design Professional" loading="lazy"/>
+                <span class="JW8zZq_cert-badge" style="background:#1b4d3e">Google · Coursera</span>
+              </div>
+              <div class="JW8zZq_cert-info">
+                <div>
+                  <span class="JW8zZq_cert-issuer">Google Career Certificates · Jul 13, 2026</span>
+                  <h3 class="JW8zZq_cert-title">Google UX Design Professional</h3>
+                  <p class="JW8zZq_cert-desc" data-desc-vi="Chuyên môn thiết kế trải nghiệm người dùng toàn diện: User Research, Wireframing, Figma Prototype, Design System và kiểm thử Usability." data-desc-en="End-to-end UX design specialization: user research, wireframing, high-fidelity Figma prototyping, design systems, and usability testing.">Chuyên môn thiết kế trải nghiệm người dùng toàn diện: User Research, Wireframing, Figma Prototype, Design System và kiểm thử Usability.</p>
+                </div>
+                <div class="JW8zZq_cert-footer">
+                  <span style="font-weight: 700; font-size: 13px; color: var(--accent, #D7261E);">✓ Verified</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="certificate/Coursera Google UX.pdf" target="_blank" rel="noopener" data-i18n="cert_view_pdf">Xem PDF gốc →</a> <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="https://coursera.org/verify/professio" target="_blank" rel="noopener" style="margin-left:6px;" title="Xác minh trực tuyến Coursera">Online Verify ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cert: AI for Brainstorming & Planning -->
+            <div class="JW8zZq_cert-card">
+              <span class="JW8zZq_cert-tape" ></span>
+              <div class="JW8zZq_cert-img-wrap">
+                <img src="image/cert_coursera_ai_for_brainstorming_and_planning.png" alt="AI for Brainstorming & Planning" loading="lazy"/>
+                <span class="JW8zZq_cert-badge" >Google · Coursera</span>
+              </div>
+              <div class="JW8zZq_cert-info">
+                <div>
+                  <span class="JW8zZq_cert-issuer">Google Career Certificates · Nov 23, 2026</span>
+                  <h3 class="JW8zZq_cert-title">AI for Brainstorming & Planning</h3>
+                  <p class="JW8zZq_cert-desc" data-desc-vi="Kỹ thuật ứng dụng AI để Brainstorming, lập kế hoạch chiến lược, tối ưu hóa ý tưởng và giải quyết bài toán nghiệp vụ." data-desc-en="Applying generative AI for structured brainstorming, strategic project planning, idea synthesis, and business problem-solving.">Kỹ thuật ứng dụng AI để Brainstorming, lập kế hoạch chiến lược, tối ưu hóa ý tưởng và giải quyết bài toán nghiệp vụ.</p>
+                </div>
+                <div class="JW8zZq_cert-footer">
+                  <span style="font-weight: 700; font-size: 13px; color: var(--accent, #D7261E);">✓ Verified</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="certificate/Coursera AI for Brainstorming and Planning.pdf" target="_blank" rel="noopener" data-i18n="cert_view_pdf">Xem PDF gốc →</a> <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="https://coursera.org/verify/UQ62XY4LIFJW" target="_blank" rel="noopener" style="margin-left:6px;" title="Xác minh trực tuyến Coursera">Online Verify ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cert: Google AI Essentials -->
+            <div class="JW8zZq_cert-card">
+              <span class="JW8zZq_cert-tape" style="transform: rotate(2deg); left: auto; right: 30px;"></span>
+              <div class="JW8zZq_cert-img-wrap">
+                <img src="image/cert_coursera_google_ai_essentials.png" alt="Google AI Essentials" loading="lazy"/>
+                <span class="JW8zZq_cert-badge" >Google · Coursera</span>
+              </div>
+              <div class="JW8zZq_cert-info">
+                <div>
+                  <span class="JW8zZq_cert-issuer">Google Career Certificates · Apr 19, 2025</span>
+                  <h3 class="JW8zZq_cert-title">Google AI Essentials</h3>
+                  <p class="JW8zZq_cert-desc" data-desc-vi="Nắm vững các công cụ AI tạo sinh (GenAI), kỹ thuật Prompt Engineering, tối ưu quy trình làm việc và ứng dụng AI có đạo đức trong lập trình." data-desc-en="Mastering Generative AI tools, advanced prompt engineering, workflow automation, and ethical AI integration in modern software engineering.">Nắm vững các công cụ AI tạo sinh (GenAI), kỹ thuật Prompt Engineering, tối ưu quy trình làm việc và ứng dụng AI có đạo đức trong lập trình.</p>
+                </div>
+                <div class="JW8zZq_cert-footer">
+                  <span style="font-weight: 700; font-size: 13px; color: var(--accent, #D7261E);">✓ Verified</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="certificate/Coursera Google AI Essentials.pdf" target="_blank" rel="noopener" data-i18n="cert_view_pdf">Xem PDF gốc →</a> <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="https://coursera.org/verify/1HBJRYO0E2A9" target="_blank" rel="noopener" style="margin-left:6px;" title="Xác minh trực tuyến Coursera">Online Verify ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cert: Google AI Fundamentals -->
+            <div class="JW8zZq_cert-card">
+              <span class="JW8zZq_cert-tape" ></span>
+              <div class="JW8zZq_cert-img-wrap">
+                <img src="image/cert_coursera_google_ai_fundamentals.png" alt="Google AI Fundamentals" loading="lazy"/>
+                <span class="JW8zZq_cert-badge" >Google · Coursera</span>
+              </div>
+              <div class="JW8zZq_cert-info">
+                <div>
+                  <span class="JW8zZq_cert-issuer">Google Career Certificates · Nov 23, 2026</span>
+                  <h3 class="JW8zZq_cert-title">Google AI Fundamentals</h3>
+                  <p class="JW8zZq_cert-desc" data-desc-vi="Nguyên lý cốt lõi của Trí tuệ Nhân tạo, Machine Learning, mạng neural, xử lý dữ liệu và ứng dụng AI trong quy trình phát triển phần mềm." data-desc-en="Core principles of Artificial Intelligence, Machine Learning foundations, neural representations, and applied AI in development workflows.">Nguyên lý cốt lõi của Trí tuệ Nhân tạo, Machine Learning, mạng neural, xử lý dữ liệu và ứng dụng AI trong quy trình phát triển phần mềm.</p>
+                </div>
+                <div class="JW8zZq_cert-footer">
+                  <span style="font-weight: 700; font-size: 13px; color: var(--accent, #D7261E);">✓ Verified</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="certificate/Coursera Google AI Fundamentals.pdf" target="_blank" rel="noopener" data-i18n="cert_view_pdf">Xem PDF gốc →</a> <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="https://coursera.org/verify/MXN85207R0HE" target="_blank" rel="noopener" style="margin-left:6px;" title="Xác minh trực tuyến Coursera">Online Verify ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cert: Google UX Design Professional -->
+            <div class="JW8zZq_cert-card">
+              <span class="JW8zZq_cert-tape" style="transform: rotate(2deg); left: auto; right: 30px;"></span>
+              <div class="JW8zZq_cert-img-wrap">
+                <img src="image/cert_coursera_google_ux.png" alt="Google UX Design Professional" loading="lazy"/>
+                <span class="JW8zZq_cert-badge" style="background:#1b4d3e">Google · Coursera</span>
+              </div>
+              <div class="JW8zZq_cert-info">
+                <div>
+                  <span class="JW8zZq_cert-issuer">Google Career Certificates · Jul 13, 2026</span>
+                  <h3 class="JW8zZq_cert-title">Google UX Design Professional</h3>
+                  <p class="JW8zZq_cert-desc" data-desc-vi="Chuyên môn thiết kế trải nghiệm người dùng toàn diện: User Research, Wireframing, Figma Prototype, Design System và kiểm thử Usability." data-desc-en="End-to-end UX design specialization: user research, wireframing, high-fidelity Figma prototyping, design systems, and usability testing.">Chuyên môn thiết kế trải nghiệm người dùng toàn diện: User Research, Wireframing, Figma Prototype, Design System và kiểm thử Usability.</p>
+                </div>
+                <div class="JW8zZq_cert-footer">
+                  <span style="font-weight: 700; font-size: 13px; color: var(--accent, #D7261E);">✓ Verified</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="certificate/Coursera Google UX.pdf" target="_blank" rel="noopener" data-i18n="cert_view_pdf">Xem PDF gốc →</a> <a class="JW8zZq_btn-sketch JW8zZq_cert-btn" href="https://coursera.org/verify/professio" target="_blank" rel="noopener" style="margin-left:6px;" title="Xác minh trực tuyến Coursera">Online Verify ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES / SPECIALIZATION SECTION -->
+    <section class="JW8zZq_sec JW8zZq_sec-svc" id="sb-services" data-pf-section="services">
+      <div class="JW8zZq_wrap JW8zZq_svc-grid JW8zZq_n3">
+        <div class="JW8zZq_rev-l JW8zZq_paper-sh JW8zZq_svc-iw" data-reveal="true">
+          <div class="JW8zZq_svc-intro JW8zZq_torn">
+            <svg class="JW8zZq_clip" viewBox="0 0 46 60" aria-hidden="true">
+              <path d="M6 20 H 40 V 30 H 6 Z" fill="var(--accent)"></path>
+              <path d="M12 22 C 8 6, 38 6, 34 22 M16 28 L 12 56 M30 28 L 34 56" fill="none" stroke="#1C1A16" stroke-width="3" stroke-linecap="round"></path>
+            </svg>
+            <h2 class="JW8zZq_h2 JW8zZq_h2-s" data-i18n="svc_kicker">Chuyên môn</h2>
+            <p data-i18n="svc_intro">Những lĩnh vực mình tập trung và có kinh nghiệm thực tế sâu sắc — từ xây dựng kiến trúc web đến nghiên cứu ứng dụng AI.</p>
+            <svg class="JW8zZq_arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 40 C 30 10, 70 6, 108 26 M94 14 L 110 27 L 92 36"></path></svg>
+          </div>
+        </div>
+
+        <div class="JW8zZq_rev JW8zZq_svc-cell" data-reveal="true" style="--d:1">
+          <div class="JW8zZq_svc-w JW8zZq_paper-sh">
+            <div class="JW8zZq_svc JW8zZq_torn JW8zZq_bg-y" style="--hl:#E3C64A">
+              <span class="JW8zZq_tape" aria-hidden="true"></span>
+              <span class="JW8zZq_no">01</span>
+              <svg class="JW8zZq_ico" viewBox="0 0 58 58" aria-hidden="true"><path d="M8 14 C 16 10, 24 10, 29 16 C 34 10, 42 10, 50 14 V 46 C 42 42, 34 42, 29 48 C 24 42, 16 42, 8 46 Z"></path><line x1="29" y1="16" x2="29" y2="48"></line><path d="M14 22 H 23 M14 28 H 23 M35 22 H 44 M35 28 H 44"></path></svg>
+              <h3 data-i18n="svc1_title">AI &amp; RAG Engineering</h3>
+              <p data-i18n="svc1_desc">Tích hợp mô hình ngôn ngữ lớn (LLMs), luồng RAG và vector search vào ứng dụng web doanh nghiệp.</p>
+              <ul>
+                <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10 L 7 15 L 16 3"></path></svg><span data-i18n="svc1_i1">Hệ thống RAG với Qdrant / Vector DB</span></li>
+                <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10 L 7 15 L 16 3"></path></svg><span data-i18n="svc1_i2">Tích hợp Ollama, vLLM, OpenAI &amp; Claude</span></li>
+                <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10 L 7 15 L 16 3"></path></svg><span data-i18n="svc1_i3">AI Chatbot thông minh cho website</span></li>
+              </ul>
+              <a class="JW8zZq_lnk" href="#sb-work"><span data-i18n="view_projects">Xem dự án</span> →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="JW8zZq_rev JW8zZq_svc-cell" data-reveal="true" style="--d:2">
+          <div class="JW8zZq_svc-w JW8zZq_paper-sh">
+            <div class="JW8zZq_svc JW8zZq_torn JW8zZq_bg-b" style="--hl:#7FA6DA">
+              <span class="JW8zZq_tape" aria-hidden="true"></span>
+              <span class="JW8zZq_no">02</span>
+              <svg class="JW8zZq_ico" viewBox="0 0 58 58" aria-hidden="true"><path d="M8 24 V 36 H 16 L 38 46 V 14 L 16 24 Z"></path><path d="M16 36 L 20 50 H 27 L 24 38"></path><path d="M44 22 C 48 26, 48 32, 44 36 M48 16 C 55 24, 55 34, 48 42"></path></svg>
+              <h3 data-i18n="svc2_title">Full-Stack Web Development</h3>
+              <p data-i18n="svc2_desc">Xây dựng ứng dụng web hiện đại, tối ưu hiệu năng từ giao diện người dùng đến server backend.</p>
+              <ul>
+                <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10 L 7 15 L 16 3"></path></svg><span data-i18n="svc2_i1">Frontend React.js, TypeScript, Next.js</span></li>
+                <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10 L 7 15 L 16 3"></path></svg><span data-i18n="svc2_i2">Backend NestJS, Express.js, Laravel REST API</span></li>
+                <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10 L 7 15 L 16 3"></path></svg><span data-i18n="svc2_i3">Phân quyền người dùng, bảo mật JWT</span></li>
+              </ul>
+              <a class="JW8zZq_lnk" href="#sb-work"><span data-i18n="view_projects">Xem dự án</span> →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="JW8zZq_rev JW8zZq_svc-cell" data-reveal="true" style="--d:3">
+          <div class="JW8zZq_svc-w JW8zZq_paper-sh">
+            <div class="JW8zZq_svc JW8zZq_torn JW8zZq_bg-p" style="--hl:#E59AAE">
+              <span class="JW8zZq_tape" aria-hidden="true"></span>
+              <span class="JW8zZq_no">03</span>
+              <svg class="JW8zZq_ico" viewBox="0 0 58 58" aria-hidden="true"><rect x="8" y="12" width="42" height="28" rx="3"></rect><path d="M4 46 H 54 L 50 40 H 8 Z"></path><path d="M16 22 H 30 M16 28 H 26"></path><circle cx="40" cy="26" r="4"></circle></svg>
+              <h3 data-i18n="svc3_title">Database &amp; UI/UX</h3>
+              <p data-i18n="svc3_desc">Thiết kế cơ sở dữ liệu quan hệ, tối ưu truy vấn SQL và tạo mẫu giao diện người dùng trực quan.</p>
+              <ul>
+                <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10 L 7 15 L 16 3"></path></svg><span data-i18n="svc3_i1">MySQL, PostgreSQL, MongoDB, Indexing</span></li>
+                <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10 L 7 15 L 16 3"></path></svg><span data-i18n="svc3_i2">Google UX Design Certificate Certified</span></li>
+                <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10 L 7 15 L 16 3"></path></svg><span data-i18n="svc3_i3">Figma prototyping &amp; Design system</span></li>
+              </ul>
+              <a class="JW8zZq_lnk" href="#sb-work"><span data-i18n="view_projects">Xem dự án</span> →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="JW8zZq_sec JW8zZq_sec-proc" id="sb-process" data-pf-section="process">
+      <div class="JW8zZq_wrap">
+        <div class="JW8zZq_rev" data-reveal="true">
+          <span class="JW8zZq_kicker" data-i18n="proc_kicker">Quy trình kỹ thuật</span>
+          <h2 class="JW8zZq_h2" data-i18n="proc_title">Quy trình <span class="JW8zZq_mark">4 bước phát triển</span></h2>
+        </div>
+
+        <div class="JW8zZq_process" data-reveal="true">
+          <svg class="JW8zZq_proc-line" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M10 30 C 120 0, 200 60, 330 28 S 560 0, 660 30 S 880 60, 990 26"></path>
+          </svg>
+          <ol class="JW8zZq_steps JW8zZq_n4">
+            <li class="JW8zZq_step" style="--d:0">
+              <div class="JW8zZq_dot">01</div>
+              <h3 data-i18n="step1_title">Phân tích yêu cầu</h3>
+              <span class="JW8zZq_hand" data-i18n="step1_sub">requirements &amp; research</span>
+              <p data-i18n="step1_desc">Lắng nghe bài toán, khảo sát người dùng, phân tích kiến trúc dữ liệu và xác định phạm vi dự án rõ ràng.</p>
+            </li>
+            <li class="JW8zZq_step" style="--d:1">
+              <div class="JW8zZq_dot">02</div>
+              <h3 data-i18n="step2_title">Thiết kế &amp; Prototype</h3>
+              <span class="JW8zZq_hand" data-i18n="step2_sub">architecture &amp; UI/UX</span>
+              <p data-i18n="step2_desc">Thiết kế cơ sở dữ liệu ERD, chuẩn hóa API RESTful, và tạo prototype Figma trực quan.</p>
+            </li>
+            <li class="JW8zZq_step" style="--d:2">
+              <div class="JW8zZq_dot">03</div>
+              <h3 data-i18n="step3_title">Lập trình &amp; Tích hợp</h3>
+              <span class="JW8zZq_hand" data-i18n="step3_sub">coding &amp; AI integration</span>
+              <p data-i18n="step3_desc">Xây dựng frontend, phát triển backend, tích hợp AI/RAG models, viết clean code và thực hiện kiểm thử kỹ lưỡng.</p>
+            </li>
+            <li class="JW8zZq_step" style="--d:3">
+              <div class="JW8zZq_dot">04</div>
+              <h3 data-i18n="step4_title">Kiểm thử &amp; Triển khai</h3>
+              <span class="JW8zZq_hand" data-i18n="step4_sub">testing &amp; deployment</span>
+              <p data-i18n="step4_desc">Kiểm thử chức năng, tối ưu hóa tốc độ tải trang, triển khai cloud và bàn giao tài liệu kỹ thuật đầy đủ.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="JW8zZq_clients JW8zZq_rev" data-reveal="true">
+          <span class="JW8zZq_lbl" data-i18n="partners_label">Môi trường &amp; Đối tác học tập</span>
+          <span class="JW8zZq_cl JW8zZq_a">Passerelles Numériques</span>
+          <span class="JW8zZq_cl JW8zZq_c">Hodfords Viet Nam</span>
+          <span class="JW8zZq_cl JW8zZq_b">VTI Academy</span>
+          <span class="JW8zZq_cl JW8zZq_d">Coursera Google</span>
+          <span class="JW8zZq_cl JW8zZq_a">Cao đẳng Đà Nẵng</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="JW8zZq_sec JW8zZq_sec-contact" id="sb-contact" data-pf-section="contact">
+      <div class="JW8zZq_wrap JW8zZq_contact">
+        <div class="JW8zZq_rev-l" data-reveal="true">
+          <span class="JW8zZq_kicker" data-i18n="contact_kicker">Liên hệ</span>
+          <h2 class="JW8zZq_big-cta" data-i18n="contact_title">Hợp tác<br/>cùng tôi<span class="JW8zZq_q">?</span></h2>
+          <svg class="JW8zZq_scribble JW8zZq_wide" viewBox="0 0 180 18" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M4 12 C 50 4, 110 4, 176 9"></path>
+          </svg>
+          <p class="JW8zZq_lead" data-i18n="contact_lead">Mình luôn sẵn sàng đón nhận các cơ hội thực tập, dự án phần mềm hay trao đổi về công nghệ Full-stack và AI. Mình sẽ phản hồi bạn trong thời gian sớm nhất!</p>
+          
+          <button class="JW8zZq_mail" type="button">
+            <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="6" width="20" height="14" rx="2"></rect><path d="M3 8 L 13 15 L 23 8"></path></svg>
+            <span data-i18n="contact_mail_title">Gửi email cho tôi</span>
+            <span class="JW8zZq_addr">manh.nguyen27@student.passerellesnumeriques.org</span>
+          </button>
+
+          <div class="JW8zZq_socials">
+            <span class="JW8zZq_lbl" data-i18n="contact_social_label">Kết nối qua mạng xã hội:</span>
+            <!-- Facebook -->
+            <a class="JW8zZq_soc" href="https://www.facebook.com/nguyenmanh.290529" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <!-- GitHub -->
+            <a class="JW8zZq_soc" href="https://github.com/manhnguyen270724-sudo" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+            <!-- Phone -->
+            <a class="JW8zZq_soc" href="tel:0395902864" rel="noopener" aria-label="Gọi điện: 0395902864" title="Điện thoại: 0395902864">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg>
+            </a>
+            <!-- Zalo -->
+            <a class="JW8zZq_soc" href="https://zalo.me/0395902864" target="_blank" rel="noopener" aria-label="Zalo: 0395902864" title="Zalo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h4l-4 4h4M15 9v4"></path></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a class="JW8zZq_soc" href="https://www.linkedin.com/in/mạnh-nguyễn" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z M2 9h4v12H2z M4 2a2 2 0 1 1-2 2 2 2 0 0 1 2-2z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="JW8zZq_rev-r" data-reveal="true" style="--d:1">
+          <div class="JW8zZq_paper-sh">
+            <div class="JW8zZq_notebook">
+              <span class="JW8zZq_tape" aria-hidden="true"></span>
+              <form>
+                <h3 data-i18n="form_title">Gửi lời nhắn nhanh</h3>
+                <div class="JW8zZq_field">
+                  <label for="sb-f-name" data-i18n="form_name_label">Tên của bạn</label>
+                  <input id="sb-f-name" type="text" autoComplete="name" required="" name="name"/>
+                </div>
+                <div class="JW8zZq_field">
+                  <label for="sb-f-mail" data-i18n="form_email_label">Email</label>
+                  <input id="sb-f-mail" type="email" autoComplete="email" name="email"/>
+                </div>
+                <div class="JW8zZq_field">
+                  <label for="sb-f-type" data-i18n="form_type_label">Chủ đề thảo luận</label>
+                  <select id="sb-f-type" name="type">
+                    <option value="Cơ hội thực tập / việc làm">Cơ hội thực tập / việc làm</option>
+                    <option value="Dự án Full-stack Web">Dự án Full-stack Web</option>
+                    <option value="Ứng dụng AI &amp; RAG">Ứng dụng AI &amp; RAG</option>
+                    <option value="Đồ án môn học / Học tập">Đồ án môn học / Học tập</option>
+                    <option value="Khác">Khác / Giao lưu</option>
+                  </select>
+                </div>
+                <div class="JW8zZq_field">
+                  <label for="sb-f-msg" data-i18n="form_msg_label">Lời nhắn</label>
+                  <textarea id="sb-f-msg" name="msg" rows="3" placeholder="Kể mình nghe về dự án hoặc cơ hội hợp tác…" required=""></textarea>
+                </div>
+                <button class="JW8zZq_btn-sketch JW8zZq_send" type="submit">
+                  <span data-i18n="form_submit">Gửi lời nhắn</span><!-- -->
+                  <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">
+                    <path d="M1 7h19M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="JW8zZq_foot">
+      <div class="JW8zZq_wrap">
+        <div class="JW8zZq_foot-in">
+          <a class="JW8zZq_logo" href="#sb-top">
+          <img src="image/logo.svg" alt="NM Logo" class="JW8zZq_brand-logo" width="34" height="34"/>
+          <div class="JW8zZq_logo-text">
+            <b>Nguyễn Mạnh</b>
+            <span>PORTFOLIO</span>
+          </div>
+        </a>
+          <ul class="JW8zZq_foot-links">
+            <li><a href="#sb-about" data-i18n="nav_about">Giới thiệu</a></li>
+            <li><a href="#sb-work" data-i18n="nav_work">Dự án</a></li>
+            <li><a href="#sb-certs" data-i18n="nav_certs">Chứng chỉ</a></li>
+            <li><a href="#sb-services" data-i18n="nav_services">Chuyên môn</a></li>
+            <li><a href="#sb-process" data-i18n="nav_process">Quy trình</a></li>
+            <li><a href="#sb-contact" data-i18n="nav_contact">Liên hệ</a></li>
+          </ul>
+          <a class="JW8zZq_top" href="#sb-top" aria-label="Lên đầu trang">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17 V 3 M4 9 L 10 3 L 16 9"></path></svg>
+          </a>
+        </div>
+        <div class="JW8zZq_big" aria-hidden="true" style="--len:11">NGUYỄN MẠNH</div>
+        <small>© 2026 Nguyễn Mạnh. <span data-i18n="footer_rights">Bảo lưu mọi quyền.</span></small>
+      </div>
+    </footer>
   </div>
-</section>
+</div>
 
-<!-- GROUP PROJECTS -->
-<section id="group-projects">
-  <div class="s-tag reveal" data-i18n="gproj_tag">05 — Team Projects</div>
-  <h2 class="s-title reveal" data-i18n="gproj_title">Dự án nhóm</h2>
-  <div class="gproj-grid">
-
-    <!-- Group Project 1: FoodHUB -->
-    <div class="gproj-card reveal">
-      <div class="gproj-img">
-        <img src="image/foodhub_preview.png" alt="FoodHUB Preview">
-        <div class="gproj-img-overlay"></div>
+<!-- CASE STUDY MODAL -->
+<div class="JW8zZq_modal" id="case-study-modal" style="display: none;" role="dialog" aria-modal="true" aria-label="Case Study">
+  <button class="JW8zZq_modal-bg" id="modal-backdrop" type="button" aria-label="Đóng"></button>
+  <div class="JW8zZq_modal-card">
+    <button class="JW8zZq_modal-x" id="modal-close-btn" type="button" aria-label="Đóng">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="JW8zZq_modal-hero JW8zZq_has-img" id="modal-hero">
+      <img src="" id="modal-hero-img" alt="" />
+      <span class="JW8zZq_cat" id="modal-cat">AI &amp; R&amp;D</span>
+      <h3 id="modal-title">Project Title</h3>
+    </div>
+    <div class="JW8zZq_modal-body">
+      <div>
+        <p id="modal-desc"></p>
+        <p class="JW8zZq_m-res" id="modal-result"></p>
+        <div class="JW8zZq_mtags" id="modal-tags"></div>
+        <div class="JW8zZq_m-visit" id="modal-visit-wrap" style="display: none;">
+          <a class="JW8zZq_btn-sketch" id="modal-github-link" href="#" target="_blank" rel="noopener">
+            <span>Xem mã nguồn trên GitHub →</span>
+          </a>
+        </div>
       </div>
-      <div class="gproj-header">
-        <div class="gproj-icon">🍲</div>
-        <div class="team-badge">👥 Team Project</div>
+      <div>
+        <dl class="JW8zZq_mdl">
+          <dt data-i18n="modal_client">Đơn vị / Dự án</dt>
+          <dd id="modal-client"></dd>
+          <dt data-i18n="modal_year">Năm</dt>
+          <dd id="modal-year"></dd>
+          <dt data-i18n="modal_role">Vai trò</dt>
+          <dd id="modal-role"></dd>
+          <dt data-i18n="modal_duration">Thời gian</dt>
+          <dd id="modal-duration"></dd>
+        </dl>
       </div>
-      <div class="gproj-body">
-        <div class="gproj-num">01 / TEAM PROJECT</div>
-        <h3 data-i18n="g1_t">FoodHUB</h3>
-        <p data-i18n="g1_d">Nền tảng đặt đồ ăn trực tuyến: quản lý cửa hàng, thực đơn, đặt món, theo dõi đơn hàng và hệ thống voucher giảm giá.</p>
-        <div class="gproj-features">
-          <span class="gfeat" data-i18n="g1_f1">Xác thực đa vai trò</span>
-          <span class="gfeat" data-i18n="g1_f2">Quản lý cửa hàng</span>
-          <span class="gfeat" data-i18n="g1_f3">Hệ thống voucher</span>
-          <span class="gfeat" data-i18n="g1_f4">Dashboard admin</span>
-        </div>
-        <div class="stack-tags">
-          <span class="stag">Laravel</span><span class="stag">PHP</span>
-          <span class="stag">MySQL</span><span class="stag">Blade</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/nhatle26/FoodHUB" target="_blank" class="plink">→ GitHub</a>
-        </div>
+      <div class="JW8zZq_mnav">
+        <button class="JW8zZq_mbtn" id="modal-prev-btn" type="button">← Dự án trước</button>
+        <button class="JW8zZq_mbtn" id="modal-next-btn" type="button">Dự án tiếp →</button>
       </div>
     </div>
-
-    <!-- Group Project 2: MVC Library -->
-    <div class="gproj-card reveal">
-      <div class="gproj-img">
-        <img src="image/library_mvc_preview.png" alt="Library MVC Preview">
-        <div class="gproj-img-overlay"></div>
-      </div>
-      <div class="gproj-header">
-        <div class="gproj-icon">📚</div>
-        <div class="team-badge">👥 Team Project</div>
-      </div>
-      <div class="gproj-body">
-        <div class="gproj-num">02 / TEAM PROJECT</div>
-        <h3 data-i18n="g2_t">Hệ thống Thư viện MVC</h3>
-        <p data-i18n="g2_d">Hệ thống quản lý thư viện toàn diện theo mô hình MVC thuần PHP: mượn/trả sách, quản lý người dùng, phân quyền admin và thông báo.</p>
-        <div class="gproj-features">
-          <span class="gfeat" data-i18n="g2_f1">Mượn / trả sách</span>
-          <span class="gfeat" data-i18n="g2_f2">Quản lý CRUD sách</span>
-          <span class="gfeat" data-i18n="g2_f3">Phân quyền user / admin</span>
-          <span class="gfeat" data-i18n="g2_f4">Hệ thống thông báo</span>
-        </div>
-        <div class="stack-tags">
-          <span class="stag">PHP</span><span class="stag">MVC</span>
-          <span class="stag">MySQL</span><span class="stag">JavaScript</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/Hothivai/MVC_G1-LIBRARY-MANAGE-SYSTEM" target="_blank" class="plink">→ GitHub</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Group Project 3: Casio Shop -->
-    <div class="gproj-card reveal">
-      <div class="gproj-img">
-        <img src="image/casio_shop_preview.png" alt="Casio Shop Preview">
-        <div class="gproj-img-overlay"></div>
-      </div>
-      <div class="gproj-header">
-        <div class="gproj-icon">⌚</div>
-        <div class="team-badge">👥 Team Project</div>
-      </div>
-      <div class="gproj-body">
-        <div class="gproj-num">03 / TEAM PROJECT</div>
-        <h3 data-i18n="g3_t">Casio Shop</h3>
-        <p data-i18n="g3_d">Website bán đồng hồ Casio cơ bản: hiển thị sản phẩm, giỏ hàng JavaScript, tìm kiếm và lọc sản phẩm theo loại.</p>
-        <div class="gproj-features">
-          <span class="gfeat" data-i18n="g3_f1">Giỏ hàng JS</span>
-          <span class="gfeat" data-i18n="g3_f2">Tìm kiếm sản phẩm</span>
-          <span class="gfeat" data-i18n="g3_f3">Lọc theo danh mục</span>
-          <span class="gfeat" data-i18n="g3_f4">JSON Server API</span>
-        </div>
-        <div class="stack-tags">
-          <span class="stag">HTML</span><span class="stag">CSS</span>
-          <span class="stag">JavaScript</span><span class="stag">JSON</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/VIP-lacland/Casio-Shop" target="_blank" class="plink">→ GitHub</a>
-        </div>
-      </div>
-    </div>
-
   </div>
-</section>
+</div>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-inner">
-    <div class="s-tag reveal" style="justify-content:center;display:flex;" data-i18n="contact_tag">06 — Contact</div>
-    <h2 class="s-title reveal" data-i18n="contact_title">Liên hệ với mình</h2>
-    <p class="reveal" style="color:var(--muted);margin-bottom:2rem;font-size:.95rem;line-height:1.9;max-width:520px;margin-inline:auto;" data-i18n="contact_desc">
-      Mình đang tìm kiếm cơ hội thực tập hoặc làm part-time. Nếu bạn có dự án thú vị, đừng ngần ngại liên hệ!
-    </p>
-    <a href="mailto:manh.nguyen27@student.passerellesnumeriques.org" class="contact-email reveal">manh.nguyen27@student.passerellesnumeriques.org</a>
-    <div class="socials reveal">
-      <a href="https://github.com/manhnguyen270724-sudo" target="_blank" class="slink">GitHub</a>
-      <a href="https://www.linkedin.com/in/m%E1%BA%A1nh-nguy%E1%BB%85n-1571883b9/" target="_blank" class="slink">LinkedIn</a>
-      <a href="mailto:manh.nguyen27@student.passerellesnumeriques.org" class="slink">Email</a>
-    </div>
 
-    <!-- Contact Form -->
-    <form action="https://formsubmit.co/manh.nguyen27@student.passerellesnumeriques.org" method="POST" class="contact-form reveal">
-      <input type="hidden" name="_subject" value="New message from your Portfolio!">
-      <input type="text" name="name" placeholder="Tên của bạn" data-i18n-placeholder="form_name" required>
-      <input type="email" name="email" placeholder="Email của bạn" data-i18n-placeholder="form_email" required>
-      <textarea name="message" placeholder="Tin nhắn..." data-i18n-placeholder="form_msg" required></textarea>
-      <button type="submit" class="btn-p" data-i18n="form_submit">Gửi tin nhắn</button>
-    </form>
+<!-- FLOATING PALETTE SWITCHER -->
+<div class="palette-switcher-wrap" role="group" aria-label="Chọn bảng màu giao diện">
+  <div class="palette-label">
+    🎨 <span>Màu:</span>
   </div>
-</section>
+  <div class="palette-dots">
+    <button type="button" class="palette-dot active" data-theme-color="crimson" style="background:#D7261E" title="Đỏ gạch Vintage (Crimson Classic)"></button>
+    <button type="button" class="palette-dot" data-theme-color="ocean" style="background:#0284C7" title="Xanh Biển Công Nghệ (Ocean Tech)"></button>
+    <button type="button" class="palette-dot" data-theme-color="matcha" style="background:#15803D" title="Xanh Rêu Tối Giản (Forest Matcha)"></button>
+    <button type="button" class="palette-dot" data-theme-color="coffee" style="background:#C2410C" title="Nâu Cà Phê Hổ Phách (Warm Amber)"></button>
+    <button type="button" class="palette-dot" data-theme-color="violet" style="background:#7C3AED" title="Tím AI & Cyber (Cyber Violet)"></button>
+    <button type="button" class="palette-dot" data-theme-color="midnight" style="background:#12151B" title="Chế độ Đêm (Obsidian Midnight)"></button>
+  </div>
+</div>
 
-<footer>
-  <p>© 2025 Nguyễn Mạnh — <span data-i18n="footer_made">Được xây dựng với ♥ và cà phê</span></p>
-  <p>// Fullstack Developer</p>
-</footer>
+<div id="toast" class="toast-notice"></div>
 
 <script src="script.js"></script>
+
+  <!-- RETRO LO-FI MUSIC PLAYER -->
+  <div class="retro-lofi-player" id="lofi-player" title="Lo-Fi Chill Ambient (Bật/Tắt nhạc)" role="button" tabindex="0">
+    <div class="lofi-disc" id="lofi-disc">
+      <div class="lofi-disc-inner"></div>
+    </div>
+    <div class="lofi-info">
+      <span class="lofi-title">Lo-Fi Chill Chords</span>
+      <span class="lofi-status" id="lofi-status" data-i18n="music_play">Bật nhạc</span>
+    </div>
+    <div class="lofi-bars" id="lofi-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
 </body>
 </html>
