@@ -1,0 +1,50 @@
+[
+  {
+    "filename": "Coursera AI for Brainstorming and Planning.pdf",
+    "title": "AI for Brainstorming & Planning",
+    "issuer": "Google Career Certificates",
+    "badge": "Google · Coursera",
+    "date": "Nov 23, 2026",
+    "verify_url": "https://coursera.org/verify/UQ62XY4LIFJW",
+    "preview_img": "image/cert_coursera_ai_for_brainstorming_and_planning.png",
+    "pdf_url": "certificate/Coursera AI for Brainstorming and Planning.pdf",
+    "desc_vi": "Kỹ thuật ứng dụng AI để Brainstorming, lập kế hoạch chiến lược, tối ưu hóa ý tưởng và giải quyết bài toán nghiệp vụ.",
+    "desc_en": "Applying generative AI for structured brainstorming, strategic project planning, idea synthesis, and business problem-solving."
+  },
+  {
+    "filename": "Coursera Google AI Essentials.pdf",
+    "title": "Google AI Essentials",
+    "issuer": "Google Career Certificates",
+    "badge": "Google · Coursera",
+    "date": "Apr 19, 2025",
+    "verify_url": "https://coursera.org/verify/1HBJRYO0E2A9",
+    "preview_img": "image/cert_coursera_google_ai_essentials.png",
+    "pdf_url": "certificate/Coursera Google AI Essentials.pdf",
+    "desc_vi": "Nắm vững các công cụ AI tạo sinh (GenAI), kỹ thuật Prompt Engineering, tối ưu quy trình làm việc và ứng dụng AI có đạo đức trong lập trình.",
+    "desc_en": "Mastering Generative AI tools, advanced prompt engineering, workflow automation, and ethical AI integration in modern software engineering."
+  },
+  {
+    "filename": "Coursera Google AI Fundamentals.pdf",
+    "title": "Google AI Fundamentals",
+    "issuer": "Google Career Certificates",
+    "badge": "Google · Coursera",
+    "date": "Nov 23, 2026",
+    "verify_url": "https://coursera.org/verify/MXN85207R0HE",
+    "preview_img": "image/cert_coursera_google_ai_fundamentals.png",
+    "pdf_url": "certificate/Coursera Google AI Fundamentals.pdf",
+    "desc_vi": "Nguyên lý cốt lõi của Trí tuệ Nhân tạo, Machine Learning, mạng neural, xử lý dữ liệu và ứng dụng AI trong quy trình phát triển phần mềm.",
+    "desc_en": "Core principles of Artificial Intelligence, Machine Learning foundations, neural representations, and applied AI in development workflows."
+  },
+  {
+    "filename": "Coursera Google UX.pdf",
+    "title": "Google UX Design Professional",
+    "issuer": "Google Career Certificates",
+    "badge": "Google · Coursera",
+    "date": "Jul 13, 2026",
+    "verify_url": "https://coursera.org/verify/professio",
+    "preview_img": "image/cert_coursera_google_ux.png",
+    "pdf_url": "certificate/Coursera Google UX.pdf",
+    "desc_vi": "Chuyên môn thiết kế trải nghiệm người dùng toàn diện: User Research, Wireframing, Figma Prototype, Design System và kiểm thử Usability.",
+    "desc_en": "End-to-end UX design specialization: user research, wireframing, high-fidelity Figma prototyping, design systems, and usability testing."
+  }
+]

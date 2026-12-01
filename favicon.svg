@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient: Rich Crimson to Deep Brick Red -->
+    <radialGradient id="crimsonBg" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#E53935"/>
+      <stop offset="60%" stop-color="#C62828"/>
+      <stop offset="100%" stop-color="#8E1414"/>
+    </radialGradient>
+
+    <!-- Warm Paper Cream Gradient -->
+    <linearGradient id="creamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F4EAD4"/>
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow -->
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1B0505" flood-opacity="0.4"/>
+    </filter>
+    <filter id="innerGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowDiff"/>
+      <feFlood flood-color="#FFE8B2" flood-opacity="0.3"/>
+      <feComposite in2="shadowDiff" operator="in"/>
+      <feComposite in2="SourceGraphic" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Squircle with drop shadow -->
+  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#crimsonBg)" filter="url(#shadow)"/>
+
+  <!-- Vintage Stitched / Pierced Border -->
+  <rect x="52" y="52" width="408" height="408" rx="92" fill="none" stroke="#FCE7C8" stroke-width="3" stroke-dasharray="10 8" opacity="0.65"/>
+  <rect x="66" y="66" width="380" height="380" rx="78" fill="none" stroke="#FCE7C8" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Vintage Corner Accents -->
+  <circle cx="96" cy="96" r="5" fill="#FCE7C8" opacity="0.75"/>
+  <circle cx="416" cy="96" r="5" fill="#FCE7C8" opacity="0.75"/>
+  <circle cx="96" cy="416" r="5" fill="#FCE7C8" opacity="0.75"/>
+  <circle cx="416" cy="416" r="5" fill="#FCE7C8" opacity="0.75"/>
+
+  <!-- AI Sparkle 4-point Star at top center -->
+  <g transform="translate(256, 126)">
+    <path d="M 0,-24 Q 0,0 24,0 Q 0,0 0,24 Q 0,0 -24,0 Q 0,0 0,-24 Z" fill="#FDE047"/>
+    <circle cx="0" cy="0" r="3.5" fill="#FFFDF7"/>
+  </g>
+
+  <!-- Code Bracket Left < -->
+  <path d="M 124,200 L 86,256 L 124,312" fill="none" stroke="#FCE7C8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+
+  <!-- Code Bracket Right /> -->
+  <path d="M 388,200 L 426,256 L 388,312" fill="none" stroke="#FCE7C8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+
+  <!-- Central Monogram "NM" with Vintage Serif Typography -->
+  <text x="256" y="295" 
+        font-family="'Playfair Display', 'Dela Gothic One', 'Georgia', serif" 
+        font-size="142" 
+        font-weight="900" 
+        letter-spacing="2"
+        fill="url(#creamGrad)" 
+        text-anchor="middle"
+        filter="drop-shadow(0 4px 6px rgba(0,0,0,0.35))">
+    NM
+  </text>
+
+  <!-- Subtitle Tag: "AI & DEV" in clean badge style -->
+  <g transform="translate(256, 365)">
+    <rect x="-80" y="-16" width="160" height="32" rx="16" fill="#1A1816" opacity="0.6"/>
+    <text x="0" y="5" 
+          font-family="'Be Vietnam Pro', 'Segoe UI', sans-serif" 
+          font-size="16" 
+          font-weight="800" 
+          letter-spacing="4" 
+          fill="#FDE047" 
+          text-anchor="middle">
+      AI • DEV
+    </text>
+  </g>
+</svg>
