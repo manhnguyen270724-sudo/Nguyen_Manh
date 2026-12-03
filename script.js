@@ -124,6 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modal_next_suffix: " →",
       modal_result_lbl: "Điểm nổi bật & Kết quả: ",
       modal_view_github: "Xem mã nguồn trên GitHub →",
+      modal_view_live: "Trải nghiệm trực tiếp ↗",
       toast_copy_email: "✓ Đã sao chép email: ",
       toast_form_sent: "Cảm ơn {name}! Lời nhắn của bạn đã được gửi thành công.",
       footer_rights: "Bảo lưu mọi quyền."
@@ -246,6 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modal_next_suffix: " →",
       modal_result_lbl: "Highlights & Results: ",
       modal_view_github: "View Source on GitHub →",
+      modal_view_live: "Live Demo ↗",
       toast_copy_email: "✓ Email copied to clipboard: ",
       toast_form_sent: "Thank you {name}! Your message has been sent successfully.",
       footer_rights: "All rights reserved."
@@ -301,7 +303,8 @@ document.addEventListener('DOMContentLoaded', () => {
         description: "Ứng dụng web 3D tương tác phòng học được xây dựng bằng TypeScript và Three.js. Hỗ trợ giáo viên nhập danh sách lớp, tự động chia nhóm ngẫu nhiên theo tiêu chí cân bằng, quay số bốc thăm may mắn với hiệu ứng xúc xắc / vòng quay 3D và âm thanh sống động.",
         result: "Được ứng dụng thực tế trong các buổi học tại PNV với hơn 500+ lượt quay thưởng hào hứng.",
         tags: "TypeScript, Three.js, 3D Web Animation, Web Audio API, Vite",
-        github: "https://github.com/manhnguyen270724-sudo/ai-len-bang"
+        github: "https://github.com/manhnguyen270724-sudo/ai-len-bang",
+        liveUrl: "https://ai-len-bang.vercel.app/"
       },
       {
         id: "nmsupermarket",
@@ -431,7 +434,8 @@ document.addEventListener('DOMContentLoaded', () => {
         description: "An engaging 3D classroom web application built with TypeScript and Three.js. Supports importing student rosters, smart random team generation with balanced criteria, animated 3D lucky wheel / dice roll scenes, and immersive sound effects.",
         result: "Actively adopted in PNV classrooms with over 500+ successful interactive draw sessions.",
         tags: "TypeScript, Three.js, 3D Web Animation, Web Audio API, Vite",
-        github: "https://github.com/manhnguyen270724-sudo/ai-len-bang"
+        github: "https://github.com/manhnguyen270724-sudo/ai-len-bang",
+        liveUrl: "https://ai-len-bang.vercel.app/"
       },
       {
         id: "nmsupermarket",
@@ -687,6 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalDuration = document.getElementById('modal-duration');
   const modalVisitWrap = document.getElementById('modal-visit-wrap');
   const modalGithubLink = document.getElementById('modal-github-link');
+  const modalLiveLink = document.getElementById('modal-live-link');
 
   let currentProjectIndex = 0;
 
@@ -731,16 +736,35 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalRole) modalRole.textContent = p.roleIn || '—';
     if (modalDuration) modalDuration.textContent = p.duration || '—';
 
-    // GitHub link
-    if (modalVisitWrap && modalGithubLink) {
-      if (p.github) {
-        modalGithubLink.href = p.github;
-        const btnSpan = modalGithubLink.querySelector('span');
-        if (btnSpan) btnSpan.textContent = I18N[currentLang].modal_view_github || 'Xem mã nguồn trên GitHub →';
-        modalVisitWrap.style.display = 'block';
-      } else {
-        modalVisitWrap.style.display = 'none';
+    // Live Demo & GitHub links
+    if (modalVisitWrap) {
+      let hasAnyLink = false;
+
+      if (modalLiveLink) {
+        if (p.liveUrl) {
+          modalLiveLink.href = p.liveUrl;
+          const liveSpan = modalLiveLink.querySelector('span');
+          if (liveSpan) liveSpan.textContent = I18N[currentLang].modal_view_live || 'Trải nghiệm trực tiếp ↗';
+          modalLiveLink.style.display = 'inline-flex';
+          hasAnyLink = true;
+        } else {
+          modalLiveLink.style.display = 'none';
+        }
       }
+
+      if (modalGithubLink) {
+        if (p.github) {
+          modalGithubLink.href = p.github;
+          const btnSpan = modalGithubLink.querySelector('span');
+          if (btnSpan) btnSpan.textContent = I18N[currentLang].modal_view_github || 'Xem mã nguồn trên GitHub →';
+          modalGithubLink.style.display = 'inline-flex';
+          hasAnyLink = true;
+        } else {
+          modalGithubLink.style.display = 'none';
+        }
+      }
+
+      modalVisitWrap.style.display = hasAnyLink ? 'flex' : 'none';
     }
 
     const prevIdx = (currentProjectIndex - 1 + list.length) % list.length;
