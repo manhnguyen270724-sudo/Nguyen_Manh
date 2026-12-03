@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi" data-scroll-behavior="smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title data-i18n="page_title">Blog &amp; Nhật Ký Kỹ Sư — Nguyễn Mạnh</title>
+  <meta name="description" content="Nhật ký học tập tại PNV Đà Nẵng, kinh nghiệm thực tập AI R&amp;D tại Hodfords và góc nhìn về thị trường IT của Nguyễn Mạnh."/>
+  <link rel="icon" type="image/svg+xml" href="image/favicon.svg?v=20261123v2"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="image/favicon.png?v=20261123v2"/>
+  <link rel="shortcut icon" href="favicon.ico?v=20261123v2"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .blog-page-bg {
+      background-image:
+        linear-gradient(rgba(22, 21, 19, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(22, 21, 19, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .blog-hero { padding: 48px 0 28px; }
+    .blog-hero-box {
+      position: relative; background: #fffdf9;
+      border: 2px solid var(--ink, #161513); box-shadow: 6px 6px 0 var(--ink, #161513);
+      border-radius: 14px; padding: 34px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
+    }
+    .blog-kicker {
+      display: inline-block; background: var(--ink, #161513); color: #fff;
+      font-family: monospace; font-size: 12px; font-weight: 800;
+      padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
+    }
+    .blog-hero-box h1 { font-size: clamp(28px, 3.8vw, 44px); line-height: 1.15; margin-bottom: 14px; }
+    .blog-hero-box p { font-size: 15.5px; line-height: 1.68; color: #57534e; }
+    .blog-note {
+      background: #fef08a; border: 2px solid var(--ink, #161513);
+      box-shadow: 5px 5px 0 var(--ink, #161513); border-radius: 10px;
+      padding: 20px; transform: rotate(1.5deg);
+    }
+    .blog-note h4 { font-family: 'SB Hand', 'Patrick Hand', cursive; font-size: 21px; color: var(--accent, #D7261E); margin-bottom: 8px; }
+    .blog-note ul { list-style: none; padding: 0; margin: 0; font-size: 13.5px; line-height: 1.75; }
+
+    .blog-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin: 26px 0 26px;
+    }
+    .blog-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .blog-cat-btn {
+      padding: 8px 15px; border-radius: 99px; border: 2px solid var(--ink, #161513);
+      background: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink, #161513); transition: .15s;
+    }
+    .blog-cat-btn.active, .blog-cat-btn:hover { background: var(--accent, #D7261E); color: #fff; }
+    .blog-search {
+      display: flex; align-items: center; gap: 8px; background: #fff;
+      border: 2px solid var(--ink, #161513); box-shadow: 3px 3px 0 var(--ink, #161513);
+      border-radius: 8px; padding: 8px 13px; min-width: 260px;
+    }
+    .blog-search input { border: none; outline: none; background: transparent; width: 100%; font-size: 13.5px; }
+
+    .blog-featured {
+      background: #fffdf9; border: 2px solid var(--ink, #161513);
+      box-shadow: 6px 6px 0 var(--ink, #161513); border-radius: 14px;
+      overflow: hidden; display: grid; grid-template-columns: 1.05fr 0.95fr;
+      margin-bottom: 30px; cursor: pointer; transition: transform .2s;
+    }
+    .blog-featured:hover { transform: translateY(-3px); }
+    .blog-feat-cover { position: relative; min-height: 270px; background: #161513; }
+    .blog-feat-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .blog-feat-stamp {
+      position: absolute; top: 14px; left: 14px; background: var(--accent, #D7261E);
+      color: #fff; border: 2px solid var(--ink, #161513); padding: 4px 10px;
+      border-radius: 6px; font-family: monospace; font-size: 11px; font-weight: 800;
+    }
+    .blog-feat-body { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .blog-feat-body h2 { font-size: 23px; line-height: 1.3; margin: 10px 0; }
+    .blog-feat-body p { font-size: 14.5px; line-height: 1.65; color: #57534e; }
+
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-bottom: 70px; }
+    .blog-card {
+      background: #fffdf9; border: 2px solid var(--ink, #161513);
+      box-shadow: 5px 5px 0 var(--ink, #161513); border-radius: 12px;
+      padding: 18px; position: relative; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 14px; cursor: pointer; transition: transform .2s, box-shadow .2s;
+    }
+    .blog-card:hover { transform: translateY(-4px); box-shadow: 7px 7px 0 var(--accent, #D7261E); }
+    .blog-card-img-wrap { border: 1.5px solid var(--ink, #161513); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+    .blog-card-img-wrap img { width: 100%; height: 155px; object-fit: cover; display: block; }
+    .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11.5px; color: #57534e; }
+    .blog-pill {
+      background: #dbeafe; border: 1.5px solid var(--ink, #161513); color: var(--ink, #161513);
+      padding: 2px 9px; border-radius: 99px; font-weight: 800; font-size: 11px;
+    }
+    .blog-card-title { font-size: 17px; line-height: 1.35; margin: 8px 0; }
+    .blog-card-sum { font-size: 13.5px; color: #57534e; line-height: 1.58; }
+    .blog-card-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1.5px dashed rgba(22,21,19,0.16); font-size: 12px; font-weight: 700;
+    }
+    .blog-read-link { color: var(--accent, #D7261E); }
+    .blog-save-btn {
+      background: #fff; border: 1.5px solid var(--ink, #161513); border-radius: 6px;
+      padding: 2px 7px; cursor: pointer; font-size: 14px; line-height: 1.1;
+    }
+    .blog-save-btn.saved { background: #fef08a; color: var(--accent, #D7261E); }
+    .blog-empty {
+      grid-column: 1/-1; text-align: center; padding: 40px;
+      background: #fff; border: 2px solid var(--ink, #161513); border-radius: 12px;
+    }
+
+    /* READER MODAL */
+    .blog-modal {
+      position: fixed; inset: 0; z-index: 1100; display: none;
+      align-items: center; justify-content: center; padding: 18px;
+      background: rgba(22, 21, 19, 0.7); backdrop-filter: blur(4px);
+    }
+    .blog-modal.open { display: flex; }
+    .blog-paper {
+      width: min(820px, 100%); max-height: 92vh; overflow-y: auto;
+      background: #fffdf9; border: 2.5px solid var(--ink, #161513);
+      box-shadow: 8px 8px 0 var(--ink, #161513); border-radius: 14px;
+      position: relative;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(22,21,19,0.04) 32px);
+    }
+    .reader-progress-wrap { position: sticky; top: 0; z-index: 10; height: 5px; background: rgba(22,21,19,0.08); }
+    .reader-progress-bar { height: 100%; width: 0%; background: var(--accent, #D7261E); transition: width .1s; }
+    .blog-paper-in { padding: 28px 36px 36px; }
+    .blog-close-btn {
+      float: right; background: var(--accent, #D7261E); color: #fff;
+      border: 2px solid var(--ink, #161513); box-shadow: 2px 2px 0 var(--ink, #161513);
+      width: 36px; height: 36px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 16px;
+    }
+    .blog-cover-modal {
+      width: 100%; height: 240px; object-fit: cover; border: 2px solid var(--ink, #161513);
+      border-radius: 10px; margin: 16px 0;
+    }
+    .blog-article-body { font-size: 15.8px; line-height: 1.82; color: #292524; max-width: 72ch; }
+    .blog-article-body h4 { font-size: 18.5px; margin: 22px 0 8px; color: var(--ink, #161513); }
+    .blog-article-body p { margin-bottom: 14px; }
+    .blog-list { padding-left: 20px; margin-bottom: 16px; }
+    .blog-list li { margin-bottom: 6px; }
+    .blog-quote {
+      background: #fef08a; border: 1.5px solid var(--ink, #161513);
+      border-left: 5px solid var(--accent, #D7261E); padding: 14px 18px;
+      border-radius: 8px; margin: 18px 0; font-style: italic;
+    }
+    .blog-code {
+      background: #18181b; color: #4ade80; padding: 14px 16px; border-radius: 8px;
+      border: 2px solid var(--ink, #161513); overflow-x: auto; margin: 16px 0; font-size: 13px;
+    }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .blog-tag {
+      background: #fef08a; border: 1.5px solid var(--ink, #161513);
+      padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    }
+    .blog-author-box {
+      margin-top: 26px; padding: 16px; background: #fff; border: 2px solid var(--ink, #161513);
+      border-radius: 10px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .blog-author-box img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--ink, #161513); }
+    .blog-modal-nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 2px dashed rgba(22,21,19,0.18);
+    }
+
+    @media (max-width: 860px) {
+      .blog-hero-box, .blog-featured, .blog-grid { grid-template-columns: 1fr; }
+      .blog-paper-in { padding: 20px 18px 28px; }
+    }
+  </style>
+</head>
+<body>
+<div class="JW8zZq_root blog-page-bg" style="--accent:#D7261E">
+  <!-- HEADER -->
+  <header class="JW8zZq_nav">
+    <div class="JW8zZq_wrap JW8zZq_nav-in">
+      <a class="JW8zZq_logo" href="index.html">
+        <img src="image/logo.svg" alt="NM Logo" class="JW8zZq_brand-logo" width="34" height="34"/>
+        <div class="JW8zZq_logo-text">
+          <b>Nguyễn Mạnh</b>
+          <span>DEV JOURNAL</span>
+        </div>
+      </a>
+      <nav aria-label="Menu" class="JW8zZq_nav-box">
+        <ul class="JW8zZq_nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Trang chủ</a></li>
+          <li><a href="index.html#sb-about" data-i18n="nav_about">Giới thiệu</a></li>
+          <li><a href="index.html#sb-work" data-i18n="nav_work">Dự án</a></li>
+          <li><a class="JW8zZq_cur" href="blog.html" data-i18n="nav_blog">Blog</a></li>
+          <li><a href="index.html#sb-contact" data-i18n="nav_contact">Liên hệ</a></li>
+        </ul>
+        <div class="JW8zZq_nav-actions">
+          <div class="lang-toggle-scrapbook" role="group" aria-label="Language selection">
+            <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+            <span class="lang-divider">/</span>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a class="JW8zZq_btn-sketch JW8zZq_cv-btn" href="Nguyen_Manh_CV.pdf" download="Nguyen_Manh_CV.pdf">
+            <span data-i18n="btn_cv">Tải CV</span>
+          </a>
+        </div>
+      </nav>
+      <button class="JW8zZq_burger" type="button" aria-label="Mở menu"><i></i></button>
+    </div>
+  </header>
+
+  <main class="JW8zZq_wrap">
+    <!-- HERO -->
+    <section class="blog-hero">
+      <div class="blog-hero-box JW8zZq_paper-sh">
+        <span class="JW8zZq_tape" aria-hidden="true"></span>
+        <div>
+          <span class="blog-kicker" data-i18n="hero_kicker">// SỔ TAY KỸ SƯ &amp; NHẬT KÝ THỰC TẬP · 2024 — 2026</span>
+          <h1 data-i18n="hero_title">Chuyện <span class="JW8zZq_mark">Học Tập</span>, Đi Thực Tập &amp; Góc Nhìn <span class="JW8zZq_mark">Thị Trường IT</span></h1>
+          <p data-i18n="hero_desc">Nơi mình ghi chép lại hành trình từ sinh viên năm nhất tại PNV Đà Nẵng, những bài học thực chiến ở kỳ thực tập AI R&amp;D tại Hodfords, đến cảm nhận thật trước làn sóng thay đổi của ngành phần mềm hiện nay.</p>
+        </div>
+        <aside class="blog-note">
+          <h4 data-i18n="note_title">📌 Mục lục sổ tay:</h4>
+          <ul>
+            <li data-i18n="note_1">🎓 Chuyện học ở PNV: từ MVC thuần đến 3D &amp; AI</li>
+            <li data-i18n="note_2">🤖 Thực tập AI R&amp;D: RAG, Qdrant &amp; đối tác UK</li>
+            <li data-i18n="note_3">📈 Thị trường IT 2026: AI nâng chuẩn dev ra sao?</li>
+            <li data-i18n="note_4">🐛 Kỹ năng Debug: sửa tạm vs sửa tận gốc</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TOOLBAR -->
+    <div class="blog-toolbar">
+      <div class="blog-cats">
+        <button class="blog-cat-btn active" data-cat="all" data-i18n="cat_all">Tất cả</button>
+        <button class="blog-cat-btn" data-cat="intern" data-i18n="cat_intern">Thực tập AI R&amp;D</button>
+        <button class="blog-cat-btn" data-cat="market" data-i18n="cat_market">Thị trường IT &amp; AI</button>
+        <button class="blog-cat-btn" data-cat="study" data-i18n="cat_study">Hành trình học tập</button>
+        <button class="blog-cat-btn" data-cat="debug" data-i18n="cat_debug">Kỹ năng &amp; Debug</button>
+      </div>
+      <div class="blog-search">
+        <span>🔍</span>
+        <input id="blog-search" type="text" placeholder="Tìm bài viết (vd: RAG, PNV, thị trường)..."/>
+      </div>
+    </div>
+
+    <!-- FEATURED POST -->
+    <article class="blog-featured JW8zZq_paper-sh" id="featured-post">
+      <div class="blog-feat-cover">
+        <span class="blog-feat-stamp" data-i18n="featured_stamp">★ BÀI VIẾT NỔI BẬT</span>
+        <img id="feat-img" src="image/caigent_preview.png" alt="Featured"/>
+      </div>
+      <div class="blog-feat-body">
+        <div>
+          <div class="blog-meta mono">
+            <span class="blog-pill" id="feat-cat">Thực tập AI R&amp;D</span>
+            <span id="feat-date">📅 08/2026</span>
+            <span id="feat-time">⏱ 5 phút đọc</span>
+          </div>
+          <h2 id="feat-title">Từ sinh viên PNV đến kỳ thực tập AI R&amp;D</h2>
+          <p id="feat-summary"></p>
+        </div>
+        <div>
+          <span class="JW8zZq_btn-sketch" id="feat-cta">Đọc bài viết →</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- POSTS GRID -->
+    <section class="blog-grid" id="blog-grid"></section>
+  </main>
+
+  <footer class="JW8zZq_foot">
+    <div class="JW8zZq_wrap">
+      <div class="JW8zZq_foot-in">
+        <a class="JW8zZq_btn-sketch" href="index.html" data-i18n="back_portfolio">← Về Portfolio chính</a>
+        <small>© 2026 Nguyễn Mạnh. <span data-i18n="footer_rights">Bảo lưu mọi quyền.</span></small>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- READER MODAL -->
+<div class="blog-modal" id="reader-modal" role="dialog" aria-modal="true">
+  <article class="blog-paper" id="modal-paper">
+    <div class="reader-progress-wrap"><div class="reader-progress-bar" id="reader-progress"></div></div>
+    <div class="blog-paper-in">
+      <button class="blog-close-btn" id="modal-close" type="button" aria-label="Đóng">✕</button>
+      <div class="blog-meta mono" id="m-meta"></div>
+      <h2 id="m-title" style="font-size:26px; line-height:1.28; margin-top:10px;"></h2>
+      <img class="blog-cover-modal" id="m-cover" src="" alt="Cover"/>
+      <div class="blog-article-body" id="m-body"></div>
+
+      <div class="blog-author-box">
+        <img src="image/Profile.png" alt="Nguyễn Mạnh"/>
+        <div style="flex:1; min-width:200px;">
+          <strong style="font-size:15.5px;">Nguyễn Mạnh</strong>
+          <div id="m-author-role" style="font-size:13px; color:#57534e;">Sinh viên Kỹ thuật Phần mềm (PNV) · Cựu AI R&amp;D Intern (Hodfords)</div>
+        </div>
+        <button type="button" class="JW8zZq_btn-sketch" id="m-copy-btn" style="min-height:36px; padding:0 12px; font-size:13px;">🔗 Sao chép link</button>
+      </div>
+
+      <div class="blog-modal-nav">
+        <button type="button" class="JW8zZq_btn-sketch" id="m-prev-btn">← Bài trước</button>
+        <button type="button" class="JW8zZq_btn-sketch" id="m-next-btn">Bài tiếp theo →</button>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="JW8zZq_toast" id="blog-toast" role="status" aria-live="polite"></div>
+<script src="blog.js"></script>
+</body>
+</html>

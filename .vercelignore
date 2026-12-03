@@ -1,6 +1,7 @@
 *.py
 *.bat
 full_site_data.json
+InternshipReport_*.pdf
 .git
 .vscode
 node_modules
