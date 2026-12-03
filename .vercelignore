@@ -1,6 +1,7 @@
 *.py
 *.bat
 full_site_data.json
+design_demos.html
 .git
 .vscode
 node_modules

@@ -990,3 +990,155 @@ body.JW8zZq_scrolled .JW8zZq_root[data-palette="midnight"] .JW8zZq_nav {
   background: #0d1117 !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7) !important;
 }
+
+/* TECH STACK BENTO 3-COLUMN CARD */
+.JW8zZq_techstack-wrap {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+  margin-top: 52px;
+  box-sizing: border-box;
+}
+.JW8zZq_ts-card {
+  position: relative;
+  background: #FFFDF9;
+  border: 2px solid var(--ink, #161513);
+  box-shadow: 6px 6px 0 var(--ink, #161513);
+  border-radius: 12px;
+  padding: 28px 30px;
+  box-sizing: border-box;
+}
+.JW8zZq_ts-pin {
+  position: absolute;
+  top: -11px;
+  right: 28px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent, #D7261E);
+  border: 2px solid var(--ink, #161513);
+  box-shadow: 2px 2px 0 var(--ink, #161513);
+}
+.JW8zZq_ts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 2px dashed rgba(22, 21, 19, 0.16);
+}
+.JW8zZq_ts-head h3 {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink, #161513);
+}
+.JW8zZq_ts-badge {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--ink, #161513);
+  color: #fff;
+}
+.JW8zZq_ts-bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.JW8zZq_ts-group {
+  background: #fff;
+  border: 2px solid var(--ink, #161513);
+  box-shadow: 4px 4px 0 var(--ink, #161513);
+  border-radius: 10px;
+  padding: 16px;
+}
+.JW8zZq_ts-gtitle {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--accent, #D7261E);
+  margin-bottom: 12px;
+  letter-spacing: 0.4px;
+}
+.JW8zZq_ts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.JW8zZq_ts-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--ink, #161513);
+  border-radius: 8px;
+  background: #fdfbf7;
+  transition: transform .15s ease, background .15s ease;
+}
+.JW8zZq_ts-item:hover {
+  transform: translateX(3px);
+  background: #fef08a;
+}
+.JW8zZq_ts-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--ink, #161513);
+}
+.JW8zZq_ts-left svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.JW8zZq_ts-role {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 11px;
+  color: #57534e;
+  background: #ece9e2;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+/* Midnight Dark Mode support for Tech Stack Bento */
+.JW8zZq_root[data-palette="midnight"] .JW8zZq_ts-group {
+  background: #12161f;
+  border-color: #30363d;
+  box-shadow: 4px 4px 0 #000;
+}
+.JW8zZq_root[data-palette="midnight"] .JW8zZq_ts-item {
+  background: #1b212e;
+  border-color: #30363d;
+}
+.JW8zZq_root[data-palette="midnight"] .JW8zZq_ts-item:hover {
+  background: #262f42;
+}
+.JW8zZq_root[data-palette="midnight"] .JW8zZq_ts-left,
+.JW8zZq_root[data-palette="midnight"] .JW8zZq_ts-head h3 {
+  color: #f0f6fc;
+}
+.JW8zZq_root[data-palette="midnight"] .JW8zZq_ts-role {
+  background: #0d1117;
+  color: #8b949e;
+}
+
+@media (max-width: 900px) {
+  .JW8zZq_ts-bento {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .JW8zZq_techstack-wrap {
+    width: calc(100% - 36px);
+  }
+  .JW8zZq_ts-card {
+    padding: 22px 16px;
+  }
+}
