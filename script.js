@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nav_certs: "Chứng chỉ",
       nav_services: "Chuyên môn",
       nav_process: "Quy trình",
+      nav_blog: "Blog",
       nav_contact: "Liên hệ",
       nav_contact_cta: "Liên hệ ngay",
       testimonial_badge: "Thư Giới Thiệu & Đánh Giá",
@@ -137,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nav_certs: "Certificates",
       nav_services: "Services",
       nav_process: "Process",
+      nav_blog: "Blog",
       nav_contact: "Contact",
       nav_contact_cta: "Contact Me",
       testimonial_badge: "Recommendation & Testimonial",
@@ -270,8 +272,23 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "3 tháng (06/2026 – 08/2026)",
         description: "Tham gia phát triển CAIGent, nền tảng trợ lý AI kết hợp quy trình RAG (Retrieval-Augmented Generation). Xây dựng tính năng phân quyền Role & Permission an toàn giữa frontend và backend, tích hợp đặt lịch Calendly xuyên suốt 4 repos, cải thiện LLM/RAG guardrails, streaming Ollama và đánh giá mô hình local.",
         result: "Nhận đánh giá cao từ Manager Orlando Adam (Hodfords) về tinh thần chủ động giải quyết vấn đề và giao tiếp tiếng Anh trôi chảy với đối tác tại UK.",
-        tags: "React, NestJS, Python, Qdrant Vector DB, Ollama, vLLM, RAG, Jira",
-        github: "https://github.com/manhnguyen270724-sudo"
+        tags: "React, NestJS, Python, Qdrant Vector DB, Ollama, vLLM, RAG, Jira"
+      },
+      {
+        id: "kimlico",
+        title: "Kimlico Shop — Website Hoa Tươi & Decor",
+        category: "Full-stack Web",
+        catKey: "Full-stack Web",
+        summary: "Website thương mại điện tử hoa tươi & trang trí cho khách hàng thực tế tại Hodfords.",
+        image: "image/kimlico_preview.jpg",
+        client: "Kimlico Floral & Decor (Hodfords Client)",
+        year: "2026",
+        roleIn: "WordPress & Frontend Developer",
+        duration: "4 tuần (06/2026 – 07/2026)",
+        description: "Xây dựng website bán hoa tươi trực tuyến trên nền tảng WordPress (Theme, Plugins, Page Builder), quản lý hosting cPanel và xử lý lỗi tương thích phiên bản PHP. Trực tiếp họp thu thập yêu cầu từ khách hàng, thiết kế lại giao diện bằng Figma và triển khai bộ khung giao diện hoàn chỉnh.",
+        result: "Bàn giao phiên bản nền tảng hoàn chỉnh đúng giao diện Figma mới, giúp khách hàng xem trước và phản hồi trực tiếp.",
+        tags: "WordPress, PHP, Figma, cPanel, SVN, Responsive UI",
+        liveUrl: "https://www.kimlico.com"
       },
       {
         id: "edupulse",
@@ -401,8 +418,23 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "3 months (Jun 2026 – Aug 2026)",
         description: "Contributed to CAIGent, an enterprise AI assistant platform with Retrieval-Augmented Generation (RAG) workflows across four repositories. Engineered safe Role & Permission features across frontend and backend, integrated end-to-end Calendly booking, improved LLM/RAG guardrails, Ollama streaming, and evaluated local models for RAG quality.",
         result: "Commended by Manager Orlando Adam (Hodfords) for methodical debugging skills, proactive attitude, and professional English collaboration with UK-based stakeholders.",
-        tags: "React, NestJS, Python, Qdrant Vector DB, Ollama, vLLM, RAG, Jira",
-        github: "https://github.com/manhnguyen270724-sudo"
+        tags: "React, NestJS, Python, Qdrant Vector DB, Ollama, vLLM, RAG, Jira"
+      },
+      {
+        id: "kimlico",
+        title: "Kimlico Shop — Floral & Decor E-Commerce",
+        category: "Full-stack Web",
+        catKey: "Full-stack Web",
+        summary: "Client e-commerce website for fresh flowers & floral decor built during Hodfords internship.",
+        image: "image/kimlico_preview.jpg",
+        client: "Kimlico Floral & Decor (Hodfords Client)",
+        year: "2026",
+        roleIn: "WordPress & Frontend Developer",
+        duration: "4 weeks (Jun 2026 – Jul 2026)",
+        description: "Built an online flower shop on WordPress (custom theme, plugins, page builder), managed cPanel hosting, and resolved server PHP version compatibility issues. Gathered requirements directly from the client, redesigned layouts in Figma, and delivered the complete base website.",
+        result: "Delivered the full base website aligned with the redesigned Figma layout for direct client review and feedback.",
+        tags: "WordPress, PHP, Figma, cPanel, SVN, Responsive UI",
+        liveUrl: "https://www.kimlico.com"
       },
       {
         id: "edupulse",
